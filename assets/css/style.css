@@ -1525,3 +1525,27 @@ body {
 .buddy img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 20px rgba(226,38,126,.28)); animation: buddyFloat 4.5s ease-in-out infinite; }
 @keyframes buddyFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
 .buddy.is-click img { animation: buddyHop .45s cubic-bezier(.22,.61,.36,1); }
+
+/* every icon moves as it comes into view: numbers, chips, arrows, eyebrows */
+@keyframes iconIn {
+  0%   { opacity: 0; transform: translateY(10px) scale(.72) rotate(-8deg); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.card.in .card__index span,
+.card.in .card__year,
+.card.in .card__term span,
+.card.in .chip,
+.workgroup.in .workgroup__eyebrow span,
+.section.in .label span,
+.areas.is-live .area__go,
+.areas.is-live .area__num,
+.panel.is-open .panel__name {
+  animation: iconIn .8s cubic-bezier(.22,.61,.36,1) both;
+  display: inline-block;
+}
+.card.in .card__term span:nth-child(2) { animation-delay: .08s; }
+.card.in .card__term span:nth-child(3) { animation-delay: .16s; }
+.areas.is-live .area__go { animation-delay: .3s; }
+.card.in .card__index span { animation-delay: .05s; }
+.card__index, .card__year, .chip, .card__term { transform-origin: 0 50%; }

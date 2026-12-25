@@ -295,7 +295,7 @@
 
   /* ---- 12. the little companion: follows the pointer, hops on a click ---- */
   var buddy = document.getElementById('buddy');
-  if (buddy && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (buddy) {
     var bx = window.innerWidth * 0.5, by = window.innerHeight * 0.7, tx = bx, ty = by, first = false;
     window.addEventListener('pointermove', function (e) {
       tx = e.clientX + 18; ty = e.clientY + 14;
