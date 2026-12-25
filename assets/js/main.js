@@ -716,24 +716,41 @@
       if (!el) return;
       /* load this step's images the moment it is on screen, so no empty frames appear */
       el.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
-      var bits = el.querySelectorAll('.workgroup__title, .case__grid figure, .agarlygrid figure, .ooh, .case__four, .card, .cert, .certs .certgroup__title');
+      /* text blocks and figures are animated by separate tweens, and a figure is never
+         in both sets: two tweens touching one node with overwrite made figures stick at
+         opacity 0, which is what left whole blocks blank */
+      var bits = el.querySelectorAll('.workgroup__title, .ooh, .case__four, .card, .cert, .certs .certgroup__title');
+      var figs = el.querySelectorAll('.case__grid figure, .agarlygrid figure, .ooh__box');
       gsap.fromTo(el, { opacity: 0, y: 70, scale: .975, rotate: .6 },
-        { opacity: 1, y: 0, scale: 1, rotate: 0, duration: .75, ease: 'power3.out' });
+        { opacity: 1, y: 0, scale: 1, rotate: 0, duration: .75, ease: 'power3.out', overwrite: 'auto',
+          onComplete: function () { gsap.set(el, { clearProps: 'opacity,transform' }); } });
       if (bits.length) {
         gsap.fromTo(bits, { opacity: 0, y: 44 }, {
-          opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: { each: .045, from: 'start' }
+          opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: { each: .045, from: 'start' },
+          overwrite: 'auto',
+          onComplete: function () { gsap.set(bits, { clearProps: 'opacity,transform' }); }
         });
       }
-      var figs = el.querySelectorAll('.case__grid figure, .agarlygrid figure, .ooh__box');
       if (figs.length) {
-        /* clear any mask left over from a previous step, then reveal cleanly */
-        gsap.set(figs, { clipPath: 'none', clearProps: 'clipPath' });
-        gsap.fromTo(figs, { clipPath: 'inset(0 0 100% 0)' }, {
-          clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut', stagger: .05,
-          clearProps: 'clipPath', overwrite: true,
-          onComplete: function () { gsap.set(figs, { clearProps: 'clipPath' }); }
+        /* clear any mask left over from a previous step, then reveal mask and fade in one tween */
+        gsap.set(figs, { clearProps: 'clipPath' });
+        gsap.fromTo(figs, { clipPath: 'inset(0 0 100% 0)', opacity: 0, y: 18 }, {
+          clipPath: 'inset(0 0 0% 0)', opacity: 1, y: 0, duration: .9, ease: 'power3.inOut', stagger: .05,
+          overwrite: 'auto',
+          onComplete: function () { gsap.set(figs, { clearProps: 'clipPath,opacity,transform' }); }
         });
       }
+      /* safety net: whatever interrupts an animation, no block in the open step stays
+         invisible, masked or pushed down a second later */
+      clearTimeout(playStep._t);
+      playStep._t = setTimeout(function () {
+        var guard = [el].concat([].slice.call(el.querySelectorAll('.workgroup__title, .case__grid figure, .agarlygrid figure, .ooh__box, .ooh, .case__four, .card, .cert')));
+        guard.forEach(function (n) {
+          var cs = getComputedStyle(n);
+          if (parseFloat(cs.opacity) < 0.99) gsap.set(n, { opacity: 1, clearProps: 'opacity,transform' });
+          if (cs.clipPath && cs.clipPath !== 'none') gsap.set(n, { clearProps: 'clipPath' });
+        });
+      }, 1400);
     }
     document.addEventListener('stepchange', function (e) {
       playStep(e.detail && e.detail.el);
