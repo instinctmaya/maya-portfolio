@@ -3177,3 +3177,16 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 @media (max-width: 760px){
   .widefilm.is-vertical, .widefilm.is-portrait{ max-width:100% !important; }
 }
+
+/* ---- v158: players sized down, centred; images stay as they are ---- */
+.widefilm, .widefilm.case__film, .card--cinema .widefilm, .card--wide .widefilm{
+  width:min(100%, 620px) !important; max-width:620px !important; margin-left:auto !important; margin-right:auto !important;
+}
+.widefilm.is-vertical, .widefilm.is-portrait{ max-width:min(100%, 420px) !important; }
+.vgrid .widefilm{ width:min(100%, 520px) !important; max-width:520px !important; }
+@media (max-width: 760px){
+  .widefilm, .widefilm.case__film, .card--cinema .widefilm, .card--wide .widefilm, .vgrid .widefilm{
+    width:100% !important; max-width:100% !important;
+  }
+  .widefilm.is-vertical, .widefilm.is-portrait{ max-width:100% !important; }
+}
