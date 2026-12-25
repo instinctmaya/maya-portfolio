@@ -1355,3 +1355,35 @@ body::after { background: #ffd7e7; }
 .cert figcaption { color: rgba(43,15,30,.8); }
 .progress span { background: var(--pink); }
 ::selection { background: var(--pink); color: #fff; }
+
+/* certificates arrive on a circle, then line up in order */
+.certs .cert:nth-child(1) { --ox: -190px; --oy: 130px; --r: -16deg; }
+.certs .cert:nth-child(2) { --ox: -110px; --oy: -150px; --r: 12deg; }
+.certs .cert:nth-child(3) { --ox: -30px;  --oy: 150px; --r: -9deg; }
+.certs .cert:nth-child(4) { --ox: 50px;   --oy: -140px; --r: 15deg; }
+.certs .cert:nth-child(5) { --ox: 120px;  --oy: 140px; --r: -12deg; }
+.certs .cert:nth-child(6) { --ox: 175px;  --oy: -120px; --r: 10deg; }
+.certs .cert:nth-child(7) { --ox: 205px;  --oy: 110px; --r: -14deg; }
+@keyframes certOrbit {
+  0%   { opacity: 0; transform: translate(var(--ox, 0), var(--oy, 0)) rotate(var(--r, 0deg)) scale(.8); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+.panel.is-open .certs .cert { animation: certOrbit 1.15s cubic-bezier(.22,.61,.36,1) both; }
+.panel.is-open .certs .cert:nth-child(1) { animation-delay: .05s; }
+.panel.is-open .certs .cert:nth-child(2) { animation-delay: .14s; }
+.panel.is-open .certs .cert:nth-child(3) { animation-delay: .23s; }
+.panel.is-open .certs .cert:nth-child(4) { animation-delay: .32s; }
+.panel.is-open .certs .cert:nth-child(5) { animation-delay: .41s; }
+.panel.is-open .certs .cert:nth-child(6) { animation-delay: .50s; }
+.panel.is-open .certs .cert:nth-child(7) { animation-delay: .59s; }
+@media (prefers-reduced-motion: reduce) { .panel.is-open .certs .cert { animation: none; } }
+@media (max-width: 760px) {
+  .certs .cert:nth-child(1) { --ox: -70px; --oy: 70px; }
+  .certs .cert:nth-child(2) { --ox: 60px; --oy: -70px; }
+  .certs .cert:nth-child(3) { --ox: -50px; --oy: 80px; }
+  .certs .cert:nth-child(4) { --ox: 55px; --oy: -60px; }
+  .certs .cert:nth-child(5) { --ox: -60px; --oy: 60px; }
+  .certs .cert:nth-child(6) { --ox: 65px; --oy: -55px; }
+  .certs .cert:nth-child(7) { --ox: -45px; --oy: 65px; }
+}
