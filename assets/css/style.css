@@ -2677,3 +2677,29 @@ body{ background:#65132F !important; color:#F7C2D7 !important; }
 /* v90: CV buttons are pills, not full-width bars; contact wrapper stays transparent */
 #contact .contact__cv{ background:transparent !important; border:0 !important; color:inherit !important; }
 .hero .cvbtn,#contact .cvbtn{ width:auto !important; max-width:max-content !important; display:inline-flex !important; }
+
+/* =========================================================
+   v91 — bold motion layer (GSAP driven)
+   Everything here is inert until JS adds .motion to <html>,
+   so a blocked CDN or reduced-motion leaves a clean page.
+   ========================================================= */
+.hero__giant{
+  position:absolute; left:0; right:0; bottom:3%; z-index:0; pointer-events:none; overflow:hidden;
+  font-family:var(--display); font-weight:800; font-size:clamp(88px,21vw,270px); line-height:.78;
+  letter-spacing:-.045em; color:transparent; -webkit-text-stroke:1.5px rgba(241,138,181,.22);
+  white-space:nowrap; opacity:1;
+}
+.hero__giant span{ display:inline-block; padding-right:.35em; }
+
+html.motion .reveal{ transition:none !important; }
+
+/* card tilt + magnetic buttons are transform-only */
+html.motion .card,html.motion .case__grid figure,html.motion .agarlygrid figure{ transform-style:preserve-3d; will-change:transform; }
+html.motion .btn,html.motion .nav__cta,html.motion .workflow__btn,html.motion .morebtn{ will-change:transform; }
+
+/* the moving rule under the work heading */
+.work__rule{ position:relative; height:1px; background:rgba(241,138,181,.35); transform-origin:left center; }
+
+@media (prefers-reduced-motion: reduce){
+  .hero__giant{ display:none !important; }
+}

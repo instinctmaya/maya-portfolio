@@ -297,6 +297,7 @@
         el.classList.toggle('step-in', on);
         if (on) { el.classList.add('in'); el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); }
       });
+      try { document.dispatchEvent(new CustomEvent('stepchange', { detail: { el: steps[i], index: i } })); } catch (e) {}
       if (count) count.textContent = pad(i + 1) + ' / ' + pad(steps.length);
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === steps.length - 1;
@@ -399,4 +400,215 @@
       if (!r.ok) cvs.forEach(function (el) { el.hidden = true; });
     }).catch(function () { cvs.forEach(function (el) { el.hidden = true; }); });
   }
+})();
+
+/* =========================================================
+   v91 — bold motion (GSAP + ScrollTrigger + SplitType)
+   Libraries load after first paint so they never block it.
+   Nothing here runs under prefers-reduced-motion, and if the
+   CDN fails the site keeps its plain CSS behaviour.
+   ========================================================= */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var CDN = [
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js',
+    'https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js'
+  ];
+
+  function load(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  function start() {
+    var chain = window.gsap ? Promise.resolve() : CDN.reduce(function (p, src) {
+      return p.then(function () { return load(src); });
+    }, Promise.resolve());
+    chain.then(boot).catch(function () { /* CDN blocked: CSS behaviour stays */ });
+  }
+
+  function boot() {
+    var gsap = window.gsap;
+    if (!gsap) return;
+    var ST = window.ScrollTrigger;
+    if (ST) gsap.registerPlugin(ST);
+    document.documentElement.classList.add('motion');
+
+    var desktop = window.matchMedia('(min-width: 1024px)').matches;
+    var fine = window.matchMedia('(pointer: fine)').matches;
+
+    /* oversized floating name behind the hero */
+    var heroEl = document.getElementById('hero');
+    if (heroEl && !heroEl.querySelector('.hero__giant')) {
+      var giant = document.createElement('div');
+      giant.className = 'hero__giant';
+      giant.setAttribute('aria-hidden', 'true');
+      var gl = document.createElement('span');
+      gl.textContent = 'MAYA MOHAMED \u00b7 PR \u00b7 ADVERTISING \u00b7 MAYA MOHAMED \u00b7 PR \u00b7 ADVERTISING \u00b7 ';
+      giant.appendChild(gl);
+      heroEl.appendChild(giant);
+    }
+
+    /* ---------- 1. hero: letters fly in from everywhere, then settle ---------- */
+    var heroTitle = document.querySelector('.hero__big');
+    if (window.SplitType && heroTitle) {
+      try {
+        new window.SplitType('.hero__big', { types: 'chars' });
+        new window.SplitType('.hero__script', { types: 'chars' });
+      } catch (e) {}
+    }
+    var chars = heroTitle ? heroTitle.querySelectorAll('.char') : [];
+    var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    if (chars.length) {
+      tl.from(chars, {
+        duration: 1.35,
+        x: function () { return gsap.utils.random(-380, 380); },
+        y: function () { return gsap.utils.random(-260, 260); },
+        rotation: function () { return gsap.utils.random(-55, 55); },
+        scale: function () { return gsap.utils.random(.3, 1.8); },
+        opacity: 0,
+        ease: 'back.out(1.5)',
+        stagger: { each: 0.045, from: 'random' }
+      }, 0);
+    }
+    var scriptChars = document.querySelectorAll('.hero__script .char');
+    if (scriptChars.length) {
+      tl.from(scriptChars, { duration: .8, y: 40, opacity: 0, rotation: -12, stagger: 0.03 }, 0.05);
+    }
+    tl.from('.hero__giant', { opacity: 0, duration: .8 }, 0.15)
+      .from('.hero__sub', { y: 34, opacity: 0, duration: .8 }, 0.55)
+      .from('.hero__id', { y: 24, opacity: 0, duration: .7 }, 0.65)
+      .from('.hero .cvbtn', { y: 26, opacity: 0, scale: .88, duration: .7 }, 0.72)
+      .from('.hero__maya img', { y: 70, opacity: 0, scale: .92, duration: 1, stagger: .08 }, 0.35)
+      .from('.badge', { scale: .6, opacity: 0, duration: .9 }, 0.6);
+
+    gsap.to('.hero__giant span', { xPercent: -50, duration: 34, repeat: -1, ease: 'none' });
+
+    /* ---------- 2. hero type reacts to the pointer ---------- */
+    if (fine && chars.length) {
+      var hero = document.getElementById('hero');
+      var quick = [];
+      chars.forEach(function (c) { quick.push({ el: c, x: gsap.quickTo(c, 'x', { duration: .6, ease: 'power3' }), y: gsap.quickTo(c, 'y', { duration: .6, ease: 'power3' }) }); });
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var cx = e.clientX - r.left - r.width / 2;
+        var cy = e.clientY - r.top - r.height / 2;
+        quick.forEach(function (q) {
+          var b = q.el.getBoundingClientRect();
+          var dx = (b.left + b.width / 2) - (r.left + r.width / 2);
+          var dy = (b.top + b.height / 2) - (r.top + r.height / 2);
+          var d = Math.sqrt((dx - cx) * (dx - cx) + (dy - cy) * (dy - cy));
+          var f = Math.max(0, 1 - d / 340);
+          q.x(-cx * .07 * f); q.y(-cy * .07 * f);
+        });
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () {
+        quick.forEach(function (q) { q.x(0); q.y(0); });
+      });
+    }
+
+    if (!ST) return;
+
+    /* ---------- 3. sections arrive with weight, images unmask ---------- */
+    var heads = gsap.utils.toArray('.section__title, .work .work__note, .contact__lede');
+    heads.forEach(function (el) {
+      gsap.from(el, {
+        y: 54, opacity: 0, skewY: 2.4, duration: 1,
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      });
+    });
+
+    gsap.utils.toArray('#about .about__grid > *, #experience .xp__card, #contact .contact__row, .footer span').forEach(function (el, i) {
+      gsap.from(el, {
+        y: 46, opacity: 0, duration: .9, delay: (i % 4) * .06,
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+      });
+    });
+
+    /* the work heading slides horizontally as you scroll into it */
+    var workTitle = document.querySelector('.work .section__title');
+    if (workTitle) {
+      gsap.fromTo(workTitle, { xPercent: -12 }, {
+        xPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: '.work', start: 'top bottom', end: 'top 35%', scrub: .6 }
+      });
+    }
+
+    /* about portrait pins for a beat on desktop while the text passes it */
+    if (desktop) {
+      var portrait = document.querySelector('#about .about__portrait, #about .portrait, #about figure');
+      if (portrait) {
+        gsap.to(portrait, {
+          yPercent: -8, ease: 'none',
+          scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: .8 }
+        });
+      }
+    }
+
+    /* ---------- 4. each project lands hard, then its content staggers ---------- */
+    function playStep(el) {
+      if (!el) return;
+      var bits = el.querySelectorAll('.workgroup__title, .case__grid figure, .agarlygrid figure, .ooh, .case__four, .card, .cert, .certs .certgroup__title');
+      gsap.fromTo(el, { opacity: 0, y: 70, scale: .975, rotate: .6 },
+        { opacity: 1, y: 0, scale: 1, rotate: 0, duration: .75, ease: 'power3.out' });
+      if (bits.length) {
+        gsap.fromTo(bits, { opacity: 0, y: 44 }, {
+          opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: { each: .045, from: 'start' }
+        });
+      }
+      var figs = el.querySelectorAll('.case__grid figure, .agarlygrid figure, .ooh__box');
+      if (figs.length) {
+        gsap.fromTo(figs, { clipPath: 'inset(0 0 100% 0)' }, {
+          clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut', stagger: .05
+        });
+      }
+    }
+    document.addEventListener('stepchange', function (e) { playStep(e.detail && e.detail.el); });
+    playStep(document.querySelector('.panels .workgroup'));
+
+    /* parallax inside the visible project */
+    gsap.utils.toArray('.case__grid img, .agarlygrid img, .ooh__box img').forEach(function (img) {
+      gsap.fromTo(img, { yPercent: -4 }, {
+        yPercent: 4, ease: 'none',
+        scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: .8 }
+      });
+    });
+
+    /* ---------- 5. cards tilt, buttons pull toward the cursor ---------- */
+    if (fine) {
+      document.querySelectorAll('.card, .case__grid figure, .agarlygrid figure').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - .5;
+          var py = (e.clientY - r.top) / r.height - .5;
+          gsap.to(el, { rotationY: px * 9, rotationX: -py * 9, y: -5, transformPerspective: 900, duration: .5, ease: 'power3' });
+        });
+        el.addEventListener('pointerleave', function () {
+          gsap.to(el, { rotationY: 0, rotationX: 0, y: 0, duration: .7, ease: 'power3' });
+        });
+      });
+      document.querySelectorAll('.btn, .nav__cta, .workflow__btn, .morebtn').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          gsap.to(el, { x: dx * .22, y: dy * .32, duration: .4, ease: 'power3' });
+        });
+        el.addEventListener('pointerleave', function () {
+          gsap.to(el, { x: 0, y: 0, duration: .5, ease: 'elastic.out(1,0.5)' });
+        });
+      });
+    }
+
+    if (ST) ST.refresh();
+  }
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
 })();
