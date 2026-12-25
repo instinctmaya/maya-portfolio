@@ -2759,3 +2759,77 @@ html.motion .btn,html.motion .nav__cta,html.motion .workflow__btn,html.motion .m
 .press-figure{ width:clamp(300px,78vw,430px); }
 .press-figure__flip{ display:block; }
 .press-figure__flip.is-mirrored{ transform:scaleX(-1); }
+
+/* =========================================================
+   v99 — bigger project covers that open into galleries,
+   and idle beats so the character is never standing frozen
+   ========================================================= */
+.case__grid .case__hero{ grid-column: 1 / -1; }
+.case__grid .case__hero img{ aspect-ratio: 16/9; }
+@media (max-width: 620px){
+  .case__grid .case__hero img{ aspect-ratio: 4/3; }
+}
+.agarlygrid figure{ max-width: none; }
+figure.is-gallery{ cursor: zoom-in; position: relative; }
+figure.is-gallery img{ transition: transform .7s cubic-bezier(.16,.84,.24,1), filter .5s ease; }
+figure.is-gallery:hover img{ transform: scale(1.035); filter: saturate(1.06) brightness(1.03); }
+figure.is-gallery:focus-visible{ outline: 2px solid #F18AB5; outline-offset: 3px; }
+.cover__cue{
+  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 14px; border-radius: 999px;
+  background: rgba(66,16,37,.86); border: 1px solid rgba(241,138,181,.55);
+  color: #F7C2D7; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  backdrop-filter: blur(6px); pointer-events: none;
+}
+.cover__cue b{ color: #F18AB5; font-weight: 700; }
+
+/* the gallery viewer */
+.lb__nav{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid rgba(247,194,215,.5); background: rgba(66,16,37,.55);
+  color: #F7C2D7; font-size: 20px; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; backdrop-filter: blur(4px);
+}
+.lb__nav[hidden]{ display: none !important; }
+.lb__prev{ left: max(10px, 2vw); }
+.lb__next{ right: max(10px, 2vw); }
+.lb__nav:hover{ background: #A92355; color: #FFF0F5; }
+.lb__bar{
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: linear-gradient(0deg, rgba(48,6,22,.92), rgba(48,6,22,0));
+}
+.lb__cap{ margin: 0; font-size: 13.5px; line-height: 1.45; color: #F7C2D7; max-width: 70ch; }
+.lb__cap[hidden]{ display: none; }
+.lb__count{ font-size: 12px; letter-spacing: .16em; color: #F18AB5; white-space: nowrap; font-weight: 700; }
+.lb__count[hidden]{ display: none; }
+@media (max-width: 620px){
+  .lb{ padding: 10px 8px 60px; }
+  .lb__img{ max-width: 96vw; max-height: 76vh; }
+  .lb__nav{ width: 44px; height: 44px; font-size: 17px; }
+}
+
+/* idle beats: she breathes and shifts her weight instead of standing frozen */
+@keyframes idleBreath{
+  0%, 100% { transform: scale(1) rotate(0deg) translateY(0); }
+  35%      { transform: scale(1.012) rotate(.8deg) translateY(-2px); }
+  70%      { transform: scale(1.004) rotate(-.6deg) translateY(1px); }
+}
+@keyframes idleBreathPortrait{
+  0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+  50%      { transform: translateX(-50%) scale(1.012) rotate(.6deg); }
+}
+.hero__maya .pose{ animation: poseSwap 2.8s steps(1, end) infinite, idleBreath 5.4s ease-in-out infinite; }
+.about__portrait .pose{ animation: poseSwap 2.8s steps(1, end) infinite, idleBreathPortrait 5.4s ease-in-out infinite; }
+.hero__maya.is-travelling .pose{ animation: poseSwap 2.8s steps(1, end) infinite, idleBreath 4.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce){
+  .hero__maya .pose, .about__portrait .pose, .hero__maya.is-travelling .pose{ animation: none !important; }
+}
+
+/* v99: the viewer reads as its own room, not the page showing through */
+.lb{ background: rgba(44,5,20,.975) !important; backdrop-filter: blur(8px); padding-bottom: 84px; }
+.lb__img{ border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(241,138,181,.22); }
+@media (max-width: 620px){ .lb{ padding-bottom: 96px; } }
