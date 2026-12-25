@@ -351,8 +351,8 @@
     function heroRide() {
       var y = window.scrollY || window.pageYOffset;
       var p = Math.min(y / (window.innerHeight || 800), 1.8);
-      var x = -p * 46;
-      heroTitle.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (p * 120).toFixed(1) + 'px,0) scale(' + (1 + p * 0.05).toFixed(3) + ')';
+      var x = -p * 120;
+      heroTitle.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (p * 170).toFixed(1) + 'px,0) scale(' + (1 + p * 0.05).toFixed(3) + ')';
       hTick = false;
     }
     window.addEventListener('scroll', function () {

@@ -1859,3 +1859,56 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .hero__maya.is-travelling { height: clamp(88px, 8vw, 120px); opacity: .8; right: 4px; }
 @media (max-width: 860px) { .hero__maya.is-travelling { height: 74px; bottom: 12px; opacity: .7; } }
 @media (max-width: 860px) { .hero__maya.is-travelling { display: none; } }
+
+/* =========================================================
+   THE HERO, ROUND THREE
+   The word reads, it visibly travels, and the frame is lit
+   like a title card rather than a flat template.
+   ========================================================= */
+.hero {
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, #ffd0e3 0%, #ffb9d3 38%, #ff9ec6 72%, #ff8bbc 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.34) 0 2px, transparent 2px 96px) !important;
+  background-blend-mode: normal;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 42%, rgba(150,0,70,.22) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+  background-size: cover, 180px 180px;
+  opacity: .85; mix-blend-mode: multiply;
+}
+.hero__inner { z-index: 3; }
+
+/* it reads at phone width: nearly the full screen, still legible */
+.hero__big { font-size: clamp(3.6rem, 23.5vw, 22rem); letter-spacing: -.045em; }
+@media (max-width: 860px) {
+  .hero__big { font-size: 23.5vw; }
+  .hero__script { font-size: 12vw; margin-bottom: -.26em; }
+}
+
+/* obvious, seamless sideways travel, plus a slow breathing scale */
+@keyframes wordTravel {
+  0%   { transform: translate3d(-7%, 0, 0) scale(1); }
+  25%  { transform: translate3d(0, -8px, 0) scale(1.02); }
+  50%  { transform: translate3d(7%, 0, 0) scale(1.035); }
+  75%  { transform: translate3d(0, 8px, 0) scale(1.02); }
+  100% { transform: translate3d(-7%, 0, 0) scale(1); }
+}
+.hero__big {
+  animation: wordTravel 7.5s ease-in-out infinite !important;
+  text-shadow: 0 30px 70px rgba(150,0,70,.35), 0 6px 0 rgba(255,255,255,.28);
+  filter: drop-shadow(0 26px 50px rgba(150,0,70,.30));
+}
+.hero__script { animation: scriptDrift 6s ease-in-out infinite !important; text-shadow: 0 16px 30px rgba(150,0,70,.3); }
+.hero__script-wrap { animation: none; }
+
+/* the character stands on something */
+.hero__maya::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  width: 74%; height: 16px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(150,0,70,.34), transparent 72%);
+  filter: blur(3px);
+}
+.hero__maya .pose { filter: drop-shadow(0 26px 34px rgba(150,0,70,.32)); }
