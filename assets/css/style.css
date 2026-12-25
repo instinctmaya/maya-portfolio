@@ -1927,3 +1927,10 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   .hero { min-height: 76svh; padding-bottom: 18px; }
   .hero__maya .pose { height: 190px; }
 }
+@media (max-width: 860px) {
+  .hero { min-height: 62svh; padding-top: 88px; padding-bottom: 8px; }
+  .hero__inner { padding-bottom: 0; }
+  .hero__maya { margin-top: -4px; }
+  .hero__maya .pose { height: 172px; }
+  .hero__title { margin-bottom: 0; }
+}
