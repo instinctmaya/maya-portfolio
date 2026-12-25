@@ -2414,3 +2414,98 @@ p, li, dd, dt, .card__body, .hero__lede { color: #292824; }
 .hero__line .hero__script { margin: 0 .20em 0 0 !important; }
 .hero { padding-bottom: clamp(24px, 5vh, 60px) !important; }
 .hero__maya { margin-bottom: 0 !important; }
+
+/* =========================================================
+   v78 - her colour system: off-white + blush base, burgundy weight,
+   dusty pink quiet areas, deep wine depth. No hot or bright pink.
+   ========================================================= */
+:root{
+  --offwhite:#FAF7F4;
+  --blush:#F7E4E6;
+  --burgundy:#773E43;
+  --dusty:#D9A8AE;
+  --wine:#4A1D28;
+  --page:#FAF7F4;
+  --ink:#4A1D28; --ink-2:#4A1D28; --ink-3:#FAF7F4;
+  --cream:#FAF7F4; --muted:#6B4A50;
+  --lime:#773E43; --violet:#773E43; --coral:#773E43; --cyan:#D9A8AE;
+  --pink:#773E43; --pink-soft:#773E43; --pink-pale:#D9A8AE;
+  --blue:#773E43; --blue-deep:#4A1D28; --line:#D9A8AE; --accent:#773E43;
+}
+html,body{background:#FAF7F4 !important;color:#4A1D28 !important;}
+h1,h2,h3,h4,.section__title,.workgroup__title,.card__title{color:#773E43 !important;}
+p,li,dd,dt,.card__body,.hero__lede{color:#4A1D28 !important;}
+
+/* the signature: burgundy hero, blush type */
+.hero{background:#773E43 !important;background-image:none !important;}
+.hero__line .hero__big,.hero__line .hero__script{color:#F7E4E6 !important;text-shadow:none !important;}
+.hero__sub{color:#F7E4E6 !important;}
+.hero__id{color:#D9A8AE !important;}
+.hero__maya::after{background:radial-gradient(closest-side, rgba(74,29,40,.35), transparent 72%) !important;}
+.hero .badge{background:rgba(247,228,230,.10) !important;}
+.hero .badge text{fill:#F7E4E6 !important;}
+.hero .badge__star{color:#F7E4E6 !important;}
+.hero__art{opacity:.10 !important;}
+
+/* light the rest of the site */
+.nav,.nav.is-solid{background:rgba(250,247,244,.96) !important;border-bottom-color:#D9A8AE !important;}
+.nav__mark,.nav__links a{color:#4A1D28 !important;}
+.nav__cta{color:#773E43 !important;border-color:#773E43 !important;}
+.nav__mark .dot{background:#773E43 !important;}
+.band{background:#773E43 !important;color:#F7E4E6 !important;border-color:#773E43 !important;}
+.btn--lime,.btn--dark{background:#773E43 !important;color:#F7E4E6 !important;}
+.btn--lime:hover,.btn--dark:hover{background:#4A1D28 !important;}
+.btn--ghost{color:#773E43 !important;border-color:#D9A8AE !important;}
+.chip{border-color:#D9A8AE !important;color:#773E43 !important;background:#F7E4E6 !important;}
+.chip--academic{background:#773E43 !important;color:#F7E4E6 !important;border-color:#773E43 !important;}
+.card,.case__grid figure,.certgroup__grid figure,.about__card,.about__portrait{background:#FAF7F4 !important;border:1px solid #D9A8AE !important;}
+.section,.workgroup,.panels,.case,.skills,.certgroup,.about,.contact,.xp{background:transparent !important;}
+.about__portrait,.about__card{background:#F7E4E6 !important;}
+#workflow,.workflow{background:rgba(250,247,244,.97) !important;border-top:1px solid #D9A8AE !important;}
+.workflow__btn--next,.workflow__next{background:#773E43 !important;border-color:#773E43 !important;color:#F7E4E6 !important;}
+.workflow__btn--prev{background:transparent !important;border-color:#773E43 !important;color:#773E43 !important;}
+.workflow__count{color:#6B4A50 !important;}
+a,.live-link{color:#773E43 !important;}
+::selection{background:#773E43;color:#F7E4E6;}
+.strip,.kit{background:#D9A8AE !important;}
+.grain{opacity:.06 !important;}
+
+/* ---- new components ---- */
+.work__note{max-width:56ch;margin:.6rem 0 0;font-size:14.5px;color:#6B4A50 !important;}
+.case__blocks{display:grid;gap:14px;margin-top:16px;}
+.case__four{border-top:1px solid #D9A8AE;padding-top:12px;}
+.case__label{margin:0 0 5px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#773E43 !important;font-weight:700;}
+.case__four p{margin:0;font-size:15px;line-height:1.6;}
+.case__note{margin:14px 0 0;padding:12px 14px;background:#F7E4E6;border-left:3px solid #773E43;font-size:13.5px;line-height:1.6;color:#4A1D28 !important;}
+
+.skillsets{display:grid;gap:18px;}
+.skillset{background:#F7E4E6;border:1px solid #D9A8AE;border-radius:16px;padding:18px 18px 16px;}
+.skillset__title{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#773E43 !important;}
+.skillset__list{list-style:none;margin:0;padding:0;display:grid;gap:9px;}
+.skillset__list li{display:grid;gap:2px;font-size:14px;line-height:1.5;}
+.skillset__list b{font-weight:700;color:#773E43 !important;}
+.skillset__list span{color:#4A1D28 !important;}
+.skillset .skills__grid{margin-top:14px;grid-template-columns:repeat(5,minmax(0,1fr));}
+.skillset .skill{background:#FAF7F4 !important;border:1px solid #D9A8AE !important;border-radius:12px;padding:8px 4px;}
+.skillset .skill span{font-size:10px;color:#773E43 !important;}
+
+.xp__grid{display:grid;gap:14px;}
+.xp__card{background:#F7E4E6;border:1px solid #D9A8AE;border-radius:16px;padding:18px;}
+.xp__title{margin:0 0 4px;font-size:19px;color:#773E43 !important;}
+.xp__role{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B4A50 !important;}
+.xp__card p:last-child{margin:0;font-size:14.5px;line-height:1.6;}
+
+.cert__year{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.04em;color:#6B4A50 !important;}
+.cert figcaption{color:#4A1D28 !important;}
+
+.card--cinema.is-extra{display:none !important;}
+.morebtn{display:block;margin:6px auto 0;padding:12px 22px;border-radius:999px;border:1px solid #773E43;background:#F7E4E6;color:#773E43;font:inherit;font-size:13px;letter-spacing:.06em;font-weight:700;cursor:pointer;}
+.morebtn:hover{background:#773E43;color:#F7E4E6;}
+
+@media (min-width:900px){
+  .case__blocks{grid-template-columns:1fr 1fr;gap:16px 28px;}
+  .skillsets{grid-template-columns:1fr 1fr;}
+  .xp__grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+/* v78b: clear air between "PR &" and the word */
+.hero__line .hero__script{margin:0 .30em 0 0 !important;}

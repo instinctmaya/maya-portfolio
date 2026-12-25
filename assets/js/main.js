@@ -318,3 +318,20 @@
     if (m) show(parseInt(m[1], 10) - 1, false);
   })();
 })();
+
+/* ---- v78: story videos, three then View all ---- */
+(function () {
+  var btn = document.querySelector('[data-more-videos]');
+  if (!btn) return;
+  var extras = document.querySelectorAll('.card--cinema.is-extra');
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('data-open') === '1';
+    extras.forEach(function (el) {
+      if (open) { el.classList.add('is-extra'); el.removeAttribute('data-shown'); }
+      else { el.classList.remove('is-extra'); el.setAttribute('data-shown', '1'); el.classList.add('in'); }
+    });
+    btn.setAttribute('data-open', open ? '0' : '1');
+    btn.textContent = open ? 'View all 8 films' : 'Show fewer';
+    if (open) btn.scrollIntoView({ block: 'center' });
+  });
+})();
