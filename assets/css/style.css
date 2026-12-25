@@ -1768,3 +1768,18 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .pose--wave { animation-delay: 1.4s; }
 .pose--present { animation-delay: 0s; }
 @media (hover: none), (pointer: coarse) { .buddy { display: none !important; } }
+
+/* pale pink stripes behind the hero, and the word riding the scroll */
+.hero {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 2px, transparent 2px 148px),
+    radial-gradient(110% 80% at 14% -12%, rgba(226,38,126,.34), transparent 62%),
+    linear-gradient(180deg, #ffb9d5, #ffcde1 60%, #ffd9e8) !important;
+}
+.hero__title { will-change: transform; }
+@media (max-width: 860px) {
+  .hero { background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 2px, transparent 2px 96px),
+    radial-gradient(110% 80% at 14% -12%, rgba(226,38,126,.34), transparent 62%),
+    linear-gradient(180deg, #ffb9d5, #ffcde1 60%, #ffd9e8) !important; }
+}

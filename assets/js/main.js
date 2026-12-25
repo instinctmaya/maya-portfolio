@@ -343,4 +343,20 @@
     }, { passive: true });
     travel();
   }
+
+  /* ---- 14. the hero word rides the scroll: continuous parallax, not a one-off ---- */
+  var heroTitle = document.querySelector('.hero__title');
+  if (heroTitle) {
+    var hTick = false;
+    function heroRide() {
+      var y = window.scrollY || window.pageYOffset;
+      var p = Math.min(y / (window.innerHeight || 800), 1.6);
+      heroTitle.style.transform = 'translate3d(0,' + (p * 90).toFixed(1) + 'px,0) scale(' + (1 + p * 0.06).toFixed(3) + ')';
+      hTick = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!hTick) { hTick = true; requestAnimationFrame(heroRide); }
+    }, { passive: true });
+    heroRide();
+  }
 })();
