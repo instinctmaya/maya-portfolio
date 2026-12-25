@@ -1563,3 +1563,5 @@ body {
   .about__grid { grid-template-columns: 1fr; }
   .about__portrait { max-width: 260px; }
 }
+.buddy { width: clamp(56px, 5.2vw, 88px); opacity: 0; transition: opacity .35s ease, transform .12s linear; }
+.buddy.is-on { opacity: .95; }
