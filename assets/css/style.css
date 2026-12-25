@@ -903,3 +903,31 @@ body::before {
 /* one type and spacing rhythm from top to bottom */
 .card__desc { color: rgba(242,236,225,.72); line-height: 1.65; }
 .card__body { gap: 12px; }
+
+
+/* ============ every card starts on its own line, on every width ============ */
+/* a numbered kicker and a hairline inside the card, so a two-column grid cannot swallow the break */
+.card__index {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px clamp(18px, 2.2vw, 30px) 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px; letter-spacing: .26em;
+  color: rgba(242,236,225,.40);
+}
+.card__index span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 24px; padding: 0 6px;
+  border: 1px solid rgba(45,86,255,.45); border-radius: 999px;
+  color: var(--blue); letter-spacing: .06em;
+}
+.card__index::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(45,86,255,.42), rgba(242,236,225,.06));
+}
+/* the group boundary itself, made unmissable at wide sizes too */
+.workgroup { border-top-color: rgba(242,236,225,.16); }
+@media (min-width: 861px) {
+  .workgroup { margin-top: clamp(72px, 7vw, 132px); padding-top: clamp(34px, 3vw, 52px); }
+  .workgroup__eyebrow { margin-bottom: 12px; }
+  .workgroup__title { margin-bottom: 4px; }
+}
