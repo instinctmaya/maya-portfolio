@@ -3133,3 +3133,11 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 
 /* the card's main image stays big but leaves the card's own controls on screen */
 .case__intro .case__coverfig{ max-width:min(100%, 760px); margin-left:auto; margin-right:auto; }
+
+/* ---- v142: her standalone design pieces ---- */
+.designgrid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:22px; align-items:start; }
+.designgrid .card{ background:#6B1233; border:1px solid rgba(241,138,181,.22); border-radius:18px; overflow:hidden; }
+.designfig{ margin:0; background:#421025; line-height:0; }
+.designfig img{ width:100% !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; max-height:none !important; display:block; }
+.designfig figcaption{ line-height:1.4; padding:10px 14px 0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:rgba(247,194,215,.72); }
+@media (max-width: 700px){ .designgrid{ grid-template-columns:1fr; gap:18px; } }
