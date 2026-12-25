@@ -1783,3 +1783,19 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
     radial-gradient(110% 80% at 14% -12%, rgba(226,38,126,.34), transparent 62%),
     linear-gradient(180deg, #ffb9d5, #ffcde1 60%, #ffd9e8) !important; }
 }
+
+/* the word fills the screen and is cropped by it, like the reference */
+.hero { overflow: hidden; }
+.hero__title { width: 100%; }
+.hero__mask { overflow: visible; padding: 0; margin: 0; }
+.hero__big {
+  display: block; white-space: nowrap;
+  font-size: clamp(7rem, 37vw, 34rem);
+  line-height: .74; letter-spacing: -.055em;
+  margin-left: -.06em;
+  color: #e2267e;
+}
+@media (max-width: 860px) {
+  .hero__big { font-size: 39vw; }
+  .hero__script { font-size: 13vw; margin-bottom: -.30em; }
+}
