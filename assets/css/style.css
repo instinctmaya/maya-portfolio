@@ -2536,3 +2536,5 @@ a,.live-link{color:#773E43 !important;}
 .case__grid--one figure{max-width:760px;}
 /* v83b: the About portrait uses the pointing pose so the hero illustration is not repeated */
 .about__portrait .pose--point,.pose--point{opacity:1 !important;position:relative !important;transform:none !important;width:100% !important;max-width:340px;margin:0 auto;display:block;}
+/* v84: caption breathing room above the divider */
+.case__grid figcaption{padding-bottom:10px !important;}
