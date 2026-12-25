@@ -2303,3 +2303,101 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   font-size: clamp(13px, 1.1vw, 16px); letter-spacing: .1em; text-transform: uppercase;
   font-weight: 800; color: #a51b5c;
 }
+
+/* =========================================================
+   v76 - warm palette: ivory / charcoal / burgundy / taupe
+   ========================================================= */
+:root {
+  --ink: #292824;
+  --ink-2: #292824;
+  --ink-3: #F6F3ED;
+  --cream: #F6F3ED;
+  --muted: #6f6a60;
+  --lime: #773E43;
+  --violet: #8d5157;
+  --coral: #773E43;
+  --cyan: #D8D0C3;
+  --pink: #773E43;
+  --pink-soft: #8d5157;
+  --pink-pale: #D8D0C3;
+  --blue: #773E43;
+  --blue-deep: #4a2a2e;
+  --page: #F6F3ED;
+  --line: #D8D0C3;
+  --accent: #773E43;
+}
+html, body { background: #F6F3ED !important; color: #292824 !important; }
+.grain { opacity: .12 !important; }
+.nav, .nav.is-solid { background: rgba(246,243,237,.94) !important; border-bottom-color: #D8D0C3 !important; }
+.nav__mark, .nav__links a { color: #292824 !important; }
+.nav__cta { color: #773E43 !important; border-color: #773E43 !important; background: transparent !important; }
+.nav__mark .dot { background: #773E43 !important; }
+
+.hero {
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, #FBF8F2 0%, #F6F3ED 58%, #EFE9DF 100%) !important;
+}
+.hero::after { opacity: 0 !important; }
+.hero__glow { display: none !important; }
+.hero__art { opacity: .1 !important; }
+.hero__line .hero__big, .hero__line .hero__script { color: #773E43 !important; }
+.hero__sub {
+  margin: clamp(12px, 1.8vh, 20px) 0 0;
+  font-family: var(--display);
+  font-size: clamp(15px, 1.6vw, 22px);
+  font-weight: 700; letter-spacing: -.01em; color: #292824;
+}
+.hero__id { color: #6f6a60 !important; }
+.badge { background: rgba(41,40,36,.06) !important; }
+.badge text { fill: #773E43 !important; }
+.badge__star { color: #773E43 !important; }
+.band { background: #773E43 !important; color: #F6F3ED !important; border-top-color: #773E43 !important; border-bottom-color: #773E43 !important; }
+
+.section, .workgroup, .panels, .card, .case, .skills, .certgroup, .about, .contact { background: transparent !important; }
+.card, .case__grid figure, .certgroup__grid figure { background: #FFFFFF !important; box-shadow: 0 1px 0 #D8D0C3 !important; }
+h1, h2, h3, h4, .section__title, .workgroup__title, .card__title { color: #292824 !important; }
+p, li, dd, dt, .card__body, .hero__lede { color: #292824; }
+.case__lines dt, .case__sub, .certgroup__title { color: #773E43 !important; }
+.case__lines > div, .case__block + .case__block { border-color: #D8D0C3 !important; }
+.btn--lime, .btn--dark { background: #773E43 !important; color: #F6F3ED !important; }
+.btn--ghost { color: #292824 !important; border-color: #D8D0C3 !important; }
+.chip { border-color: #D8D0C3 !important; color: #6f6a60 !important; background: #EFE9DF !important; }
+.chip--academic { background: #773E43 !important; color: #F6F3ED !important; border-color: #773E43 !important; }
+#workflow, .workflow { background: rgba(246,243,237,.96) !important; border-top: 1px solid #D8D0C3 !important; }
+#workflow .workflow__next, .workflow__next { background: #773E43 !important; color: #F6F3ED !important; }
+.workflow__arrow { border-color: #292824 !important; color: #292824 !important; }
+.workflow__count { color: #6f6a60 !important; }
+.live-link, a { color: #773E43; }
+.skill__name, .skill__meta { color: #292824 !important; }
+.about__portrait, .about__card { background: #EFE9DF !important; }
+::selection { background: #773E43; color: #F6F3ED; }
+
+/* ---- v76b: hero fits, and no pink survives in the controls ---- */
+.hero__line { flex-wrap: nowrap; gap: .10em !important; }
+.hero__line .hero__script { white-space: nowrap !important; font-size: .26em !important; letter-spacing: 0 !important; }
+.hero__line .hero__big { font-size: clamp(2.9rem, 15.4vw, 13rem) !important; letter-spacing: -.045em !important; }
+@media (max-width: 860px) {
+  .hero__line .hero__big { font-size: 16.2vw !important; }
+  .hero__line .hero__script { font-size: .3em !important; }
+}
+.workflow__btn--next { background: #773E43 !important; border-color: #773E43 !important; color: #F6F3ED !important; }
+.workflow__btn--prev { background: transparent !important; border-color: #292824 !important; color: #292824 !important; }
+.workflow__count { color: #6f6a60 !important; }
+.hero__maya .pose, .about__portrait .pose { filter: drop-shadow(0 18px 30px rgba(41,40,36,.18)) !important; }
+.hero__maya::after { background: radial-gradient(closest-side, rgba(41,40,36,.20), transparent 72%) !important; }
+.skill__img { box-shadow: 0 1px 2px rgba(41,40,36,.16) !important; }
+.about__portrait { background: #EFE9DF !important; }
+/* ---- v76c: "PR &" reads as one piece with the word ---- */
+.hero__line .hero__script {
+  flex: 0 0 auto !important;
+  font-size: .34em !important;
+  line-height: 1 !important;
+  margin: 0 .05em 0 0 !important;
+  max-width: none !important;
+  display: inline-block !important;
+}
+/* ---- v76d: absolute size for "PR &" so it never collapses ---- */
+.hero__line .hero__script {
+  font-size: clamp(20px, 4.4vw, 56px) !important;
+  margin: 0 .12em 0 0 !important;
+}
