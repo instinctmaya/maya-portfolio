@@ -747,37 +747,6 @@ html.no-motion .workgroup__title::after { transform: scaleX(1); }
 }
 
 
-/* ---- Out of home: the boards, uncropped, captioned ---- */
-.oohgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 16px;
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(242,236,225,.10);
-}
-.ooh { margin: 0; }
-.ooh img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  background: #06060a;
-  filter: saturate(1.04) contrast(1.02);
-}
-.ooh figcaption {
-  margin-top: 9px;
-  font-size: 11px;
-  line-height: 1.45;
-  letter-spacing: .04em;
-  color: rgba(242,236,225,.62);
-}
-@media (max-width: 560px) {
-  .oohgrid { grid-template-columns: 1fr; gap: 16px; }
-  .ooh figcaption { font-size: 11.5px; }
-}
-
-
 /* ============ direction pass: blue joins the green, a film opens the page ============ */
 :root {
   --blue: #2d56ff;
@@ -829,4 +798,31 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   body::after { animation: curtain .35s linear forwards; }
   body::before { display: none; }
+}
+
+
+/* ---- Out of home, organised: brand groups, even tiles, one caption shape ---- */
+.oohwrap { margin-top: 26px; padding-top: 26px; border-top: 1px solid rgba(242,236,225,.10); display: flex; flex-direction: column; gap: 34px; }
+.oohgroup__title {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--blue); margin: 0 0 14px;
+  padding-bottom: 8px; border-bottom: 1px solid rgba(45,86,255,.28);
+}
+.oohgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 16px; align-items: start; }
+.ooh { margin: 0; display: flex; flex-direction: column; }
+.ooh__box {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 3; background: #06060a; border-radius: 10px; overflow: hidden;
+}
+.ooh__box img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+.ooh figcaption {
+  margin-top: 9px; min-height: 1.5em;
+  font-size: 11px; line-height: 1.45; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(242,236,225,.58);
+}
+@media (max-width: 560px) {
+  .oohgrid { grid-template-columns: 1fr; gap: 16px; }
+  .ooh__box { aspect-ratio: 3 / 2; }
+  .oohwrap { gap: 28px; }
 }
