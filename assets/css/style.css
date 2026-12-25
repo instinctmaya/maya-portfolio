@@ -3080,3 +3080,26 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   .agarlygrid figure { max-width: 100% !important; }
   .widefilm.case__film { max-width: 100%; }
 }
+
+/* ---- her work is never cropped ----
+   every piece shows whole at its own aspect ratio; if a frame is a different shape
+   the image is letterboxed inside it. No cover, no forced ratio, no max-height cut. */
+.case__grid img, .case__grid figure img, .case__hero img, .agarlygrid img,
+.ooh img, .ooh__box img, .card .slot img, .liveimg img, .kit__item img,
+.strip img, .certgroup__grid img, .press-figure img, .case__block img,
+.case__blocks img, .persona img, .deck img, .case__four img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  max-height: none !important;
+}
+.case__grid figure, .agarlygrid figure, .ooh__box, .card .slot, .liveimg,
+.kit__item, .certgroup__grid figure, .strip {
+  aspect-ratio: auto !important;
+  height: auto !important;
+}
+/* video sits whole in its frame too, letterboxed rather than cut */
+.widefilm .shot, .film video, .card--vert-card .shot, .liveimg .shot {
+  object-fit: contain !important;
+}
