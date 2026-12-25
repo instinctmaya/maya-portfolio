@@ -3153,3 +3153,6 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .vgrid--portrait{ grid-template-columns:1fr !important; justify-items:center; margin-top:14px; }
 .vgrid--portrait .widefilm.is-portrait{ max-width:340px; width:100%; margin:0 auto; }
 .vgrid{ margin-top:14px; }
+
+/* a figure she has not given yet reads as a placeholder, not a claim */
+.tbd{ color:rgba(247,194,215,.45); letter-spacing:.06em; }
