@@ -2754,3 +2754,8 @@ html.motion .btn,html.motion .nav__cta,html.motion .workflow__btn,html.motion .m
 /* the split chars keep their own box so the fly-in cannot reflow the line */
 .work .section__head .section__title .char{ display: inline-block; will-change: transform, opacity; }
 .work .section__head .section__title .word{ display: inline-block; white-space: nowrap; }
+
+/* v97 — the back-view point pose drives the slider */
+.press-figure{ width:clamp(300px,78vw,430px); }
+.press-figure__flip{ display:block; }
+.press-figure__flip.is-mirrored{ transform:scaleX(-1); }

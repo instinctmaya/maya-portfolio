@@ -663,67 +663,75 @@
 })();
 
 /* =========================================================
-   v94 — the character presses the real Next / Prev button.
-   Her own point pose, moved as a whole so the palm lands on
-   the button; the slide changes on the contact frame.
+   v97 — the character presses the real Next / Prev button.
+   Her back-view point pose, cut from her own artwork, moved
+   as a whole so the fingertip lands on the button; the slide
+   changes on the contact frame, then she settles out.
    ========================================================= */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var bar = document.getElementById('workflow');
   if (!bar) return;
 
-  /* palm centre as a fraction of the artwork box (measured from maya-point.png) */
-  var CX = 0.80, CY = 0.235;
+  /* fingertip as a fraction of the artwork box (measured from maya-press.png) */
+  var CX = 0.9084, CY = 0.2957;
+
   var fig = document.createElement('div');
   fig.className = 'press-figure';
   fig.setAttribute('aria-hidden', 'true');
+  var flip = document.createElement('div');
+  flip.className = 'press-figure__flip';
   var img = document.createElement('img');
-  img.src = 'assets/work/maya-point.webp';
+  img.src = 'assets/work/maya-press.webp';
   img.alt = '';
-  fig.appendChild(img);
+  img.width = 546; img.height = 575;
+  flip.appendChild(img);
+  fig.appendChild(flip);
   document.body.appendChild(fig);
 
   var busy = false;
 
-  function contactTransform(btn) {
+  function contactTransform(btn, dir) {
     var r = btn.getBoundingClientRect();
-    var s = window.innerWidth < 520 ? 1.15 : 1.3;
+    var s = window.innerWidth < 520 ? 1.15 : 1.28;
     var w = fig.offsetWidth, h = fig.offsetHeight;
-    var baseTop = window.innerHeight - h;   /* the figure sits on the bottom edge */
+    var baseTop = window.innerHeight - h;          /* the figure stands on the bottom edge */
+    var tip = dir < 0 ? 1 - CX : CX;               /* mirrored, she points the other way */
     return {
       scale: s,
-      x: (r.left + r.width / 2) - s * w * CX,
+      x: (r.left + r.width / 2) - s * w * tip,
       y: (r.top + r.height / 2) - baseTop - s * h * CY
     };
   }
 
-  function press(btn, done) {
+  function press(btn, dir, done) {
     if (busy) return;
     busy = true;
     var gsap = window.gsap;
-    var target = contactTransform(btn);
-    var w = fig.offsetWidth;
-
     if (!gsap) { done(); busy = false; return; }
-    setTimeout(function () { busy = false; }, 2600);
+    var target = contactTransform(btn, dir);
+    var w = fig.offsetWidth;
+    var inX = dir < 0 ? w * 0.55 : -w * 0.55;      /* steps in from her side of the button */
+
+    flip.classList.toggle('is-mirrored', dir < 0);
+    setTimeout(function () { busy = false; }, 2400);
 
     var tl = gsap.timeline({
       onComplete: function () { busy = false; gsap.set(fig, { opacity: 0 }); }
     });
-    /* 1. steps in from the edge */
-    tl.set(fig, { opacity: 1, scale: 0.92, x: -w * 0.5, y: 46, rotate: 7 })
-      /* 2. anticipation: dips back and down */
-      .to(fig, { x: -w * 0.32, y: 58, rotate: 10, scale: 0.9, duration: 0.18, ease: 'power2.out' })
-      /* 3. lunge, palm lands on the button */
-      .to(fig, { x: target.x, y: target.y, scale: target.scale, rotate: 0, duration: 0.34, ease: 'power3.in' })
-      /* 4. contact beat: the slide changes here */
+    tl.set(fig, { opacity: 1, scale: 0.94, x: inX, y: 40, rotate: dir < 0 ? -5 : 5 })
+      /* anticipation: she pulls back a little */
+      .to(fig, { x: inX * 0.62, y: 52, rotate: dir < 0 ? -7 : 7, scale: 0.92, duration: 0.16, ease: 'power2.out' })
+      /* the lunge: fingertip lands on the pill */
+      .to(fig, { x: target.x, y: target.y, scale: target.scale, rotate: 0, duration: 0.32, ease: 'power3.in' })
+      /* contact: the slide changes here */
       .add(function () {
         gsap.fromTo(btn, { scale: 0.94 }, { scale: 1, duration: 0.28, ease: 'back.out(3)' });
         done();
       })
-      .to(fig, { scale: target.scale * 1.02, duration: 0.12, yoyo: true, repeat: 1, ease: 'sine.inOut' })
-      /* 5. settle back out of frame */
-      .to(fig, { x: -w * 0.55, y: 52, rotate: 6, scale: 0.9, opacity: 0, duration: 0.5, ease: 'power3.out' }, '+=0.1');
+      .to(fig, { y: target.y + 8, duration: 0.12, yoyo: true, repeat: 1, ease: 'sine.inOut' })
+      /* she settles back out of frame */
+      .to(fig, { x: inX * 1.05, y: 56, rotate: dir < 0 ? -6 : 6, scale: 0.92, opacity: 0, duration: 0.46, ease: 'power3.out' }, '+=0.06');
   }
 
   bar.addEventListener('click', function (e) {
@@ -731,9 +739,10 @@
     if (!btn || btn.disabled) return;
     e.preventDefault();
     e.stopPropagation();
-    press(btn, function () {
+    var dir = btn.hasAttribute('data-step-next') ? 1 : -1;
+    press(btn, dir, function () {
       /* the real slide change, on the contact frame */
-      document.dispatchEvent(new CustomEvent('stepadvance', { detail: { dir: btn.hasAttribute('data-step-next') ? 1 : -1 } }));
+      document.dispatchEvent(new CustomEvent('stepadvance', { detail: { dir: dir } }));
     });
   }, true);
 })();
