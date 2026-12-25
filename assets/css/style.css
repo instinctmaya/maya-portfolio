@@ -3103,3 +3103,19 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .widefilm .shot, .film video, .card--vert-card .shot, .liveimg .shot {
   object-fit: contain !important;
 }
+
+/* ---- v139: no artwork is cropped in any view (sheet, gallery, cards, lightbox) ---- */
+.sheet__thumb{ aspect-ratio:auto !important; height:auto !important; }
+.sheet__thumb img{ width:100% !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; display:block !important; }
+.sheet__gallery{ grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); align-items:start; }
+.sheet__cover img{ width:100% !important; height:auto !important; object-fit:contain !important; }
+.jumpcard__thumb{ aspect-ratio:auto !important; height:auto !important; }
+.jumpcard__thumb img{ width:100% !important; height:auto !important; object-fit:contain !important; }
+.card .slot .shot{ object-fit:contain !important; }
+.card--vert-card .shot{ object-fit:contain !important; }
+.card .kit .kit__item{ aspect-ratio:auto !important; height:auto !important; }
+.card .kit .kit__item img{ width:100% !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; }
+.card .strip img{ aspect-ratio:auto !important; height:auto !important; object-fit:contain !important; }
+.card .widefilm .shot, .card .film .shot{ object-fit:contain !important; }
+.workgroup--compact .card--cinema .shot{ aspect-ratio:auto !important; height:auto !important; object-fit:contain !important; }
+#lightbox img, .lb img, .lb__img{ object-fit:contain !important; max-width:100% !important; max-height:90vh !important; height:auto !important; width:auto !important; }
