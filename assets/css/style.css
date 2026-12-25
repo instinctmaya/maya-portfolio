@@ -1751,3 +1751,20 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .hero__mask { transition: transform .7s cubic-bezier(.22,.61,.36,1); }
 .hero__title:hover .hero__mask { transform: scale(1.015); }
 .hero__title:hover .hero__script { filter: drop-shadow(0 10px 24px rgba(226,38,126,.35)); }
+
+/* ---- hero: no black, no ghost, and motion that never stops ---- */
+.hero__script { color: #e2267e; text-shadow: none; -webkit-text-stroke: 0; }
+.hero__script-wrap { display: block; position: relative; z-index: 2; transform-origin: 0 100%; animation: scriptIdle 6s ease-in-out 2s infinite; }
+.hero__script { animation: scriptIn 1.05s cubic-bezier(.16,.84,.24,1) .75s both; }
+@keyframes scriptIdle { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-5px); } }
+
+/* the word breathes through its wrapper, so the entrance and the idle never fight */
+.hero__mask { animation: wordIdle 7.5s ease-in-out 1.9s infinite; transform-origin: 50% 100%; }
+.hero__big { animation: wordGrow 1.5s cubic-bezier(.16,.84,.24,1) .12s both; }
+
+/* one character only: a hard swap between poses, and no pointer companion on touch */
+@keyframes poseSwap { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.pose { animation: poseSwap 2.8s steps(1, end) infinite; }
+.pose--wave { animation-delay: 1.4s; }
+.pose--present { animation-delay: 0s; }
+@media (hover: none), (pointer: coarse) { .buddy { display: none !important; } }
