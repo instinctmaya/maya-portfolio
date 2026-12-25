@@ -3130,3 +3130,6 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   aspect-ratio:auto !important; object-fit:contain !important; display:block;
 }
 .case__intro .case__open{ margin-top:16px; }
+
+/* the card's main image stays big but leaves the card's own controls on screen */
+.case__intro .case__coverfig{ max-width:min(100%, 760px); margin-left:auto; margin-right:auto; }
