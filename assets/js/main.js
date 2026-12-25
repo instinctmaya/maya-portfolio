@@ -47,7 +47,7 @@
   /* ---- 1d. stills drift against the scroll, one transform per frame ---- */
   var drifts = [];
   if (!reduce && !isStatic) {
-    document.querySelectorAll('.slot .shot, .strip img, .card--cinema > .widefilm, .cert img, .portrait img').forEach(function (el) {
+    document.querySelectorAll('.slot .shot, .strip img, .card--cinema > .widefilm, .cert img, .portrait img, .slot, .liveimg, .card .film, .ooh__box, .cert a, .workgroup__title, .section__title').forEach(function (el) {
       el.setAttribute('data-drift', '');
       drifts.push(el);
     });
@@ -59,7 +59,7 @@
       var r = drifts[i].getBoundingClientRect();
       if (r.bottom < -120 || r.top > vh + 120) continue;
       var p = (r.top + r.height / 2 - vh / 2) / vh;   /* -1 .. 1 */
-      var y = Math.max(-1, Math.min(1, p)) * -14;      /* gentle, 14px */
+      var y = Math.max(-1, Math.min(1, p)) * -16;      /* gentle, 16px */
       drifts[i].style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) scale(1.015)';
     }
     driftTicking = false;

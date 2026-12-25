@@ -1387,3 +1387,19 @@ body::after { background: #ffd7e7; }
   .certs .cert:nth-child(6) { --ox: 65px; --oy: -55px; }
   .certs .cert:nth-child(7) { --ox: -45px; --oy: 65px; }
 }
+
+/* every frame eases in as it lands, so nothing arrives as a flat block */
+@keyframes frameIn {
+  0%   { opacity: 0; transform: scale(.965); filter: blur(4px); }
+  100% { opacity: 1; transform: scale(1); filter: none; }
+}
+.card.in .slot, .card.in .widefilm, .card.in .liveimg, .card.in .film,
+.workgroup.in .ooh__box, .panel.is-open .certs .cert a {
+  animation: frameIn .95s cubic-bezier(.22,.61,.36,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.in .slot, .card.in .widefilm, .card.in .liveimg, .card.in .film,
+  .workgroup.in .ooh__box, .panel.is-open .certs .cert a { animation: none; }
+}
+.hero__big { letter-spacing: -.045em; }
+@media (max-width: 860px) { .hero__big { font-size: clamp(3.6rem, 16.5vw, 7rem); } }
