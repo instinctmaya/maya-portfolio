@@ -2546,3 +2546,10 @@ a,.live-link{color:#773E43 !important;}
 .lb__close:hover{background:rgba(255,249,247,.14);}
 .cvbtn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;}
 .contact__cv{margin-top:22px;display:flex;justify-content:flex-start;}
+/* v87: hero CV button readable on burgundy; About portrait contained */
+.hero .cvbtn{background:transparent !important;border:1px solid #F1D5DD !important;color:#F1D5DD !important;
+  padding:12px 24px !important;border-radius:999px !important;font-weight:700;font-size:13px;letter-spacing:.08em;
+  text-transform:uppercase;display:inline-flex;width:auto !important;margin-top:20px;}
+.hero .cvbtn:hover{background:#F1D5DD !important;color:#4A202F !important;transform:translateY(-2px);}
+.about__portrait .pose-pair{display:flex !important;align-items:flex-end;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:inherit;}
+.about__portrait .pose--point{width:auto !important;max-width:88% !important;max-height:100% !important;object-fit:contain !important;position:static !important;transform:none !important;opacity:1 !important;margin:0 auto !important;display:block !important;}
