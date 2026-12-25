@@ -1506,3 +1506,22 @@ body {
 .buddy.is-click svg { animation: buddyHop .42s cubic-bezier(.22,.61,.36,1); }
 @keyframes buddyHop { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-10px) scale(1.08); } 100% { transform: translateY(0) scale(1); } }
 @media (max-width: 760px) { .buddy { display: none; } }
+
+/* she is the author of the word: her own cartoon, small, behind it */
+.hero__maya {
+  position: absolute; z-index: 1; pointer-events: none;
+  right: clamp(6px, 6vw, 120px); bottom: clamp(120px, 20vh, 220px);
+  height: clamp(150px, 17vw, 250px); width: auto;
+  filter: drop-shadow(0 18px 34px rgba(226,38,126,.20));
+  animation: mayaFloat 5.5s ease-in-out infinite, frameIn 1.2s cubic-bezier(.22,.61,.36,1) .9s both;
+}
+@keyframes mayaFloat { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-12px) rotate(1.5deg); } }
+@media (max-width: 860px) {
+  .hero__maya { height: 130px; right: 8px; bottom: 26vh; opacity: .95; }
+}
+
+/* the companion is her cartoon, small, soft lag, floats, darts on a click */
+.buddy { width: clamp(64px, 6vw, 104px); }
+.buddy img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 20px rgba(226,38,126,.28)); animation: buddyFloat 4.5s ease-in-out infinite; }
+@keyframes buddyFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+.buddy.is-click img { animation: buddyHop .45s cubic-bezier(.22,.61,.36,1); }

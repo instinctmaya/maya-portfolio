@@ -306,10 +306,19 @@
       buddy.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)';
       requestAnimationFrame(follow);
     })();
-    document.addEventListener('pointerdown', function () {
+    function hop() {
       buddy.classList.remove('is-click');
       void buddy.offsetWidth;
       buddy.classList.add('is-click');
+    }
+    document.addEventListener('pointerdown', function (e) {
+      var t = e.target.closest('.area, .card, .cert, a, button, .panel__back, .ooh');
+      if (t) {
+        var r = t.getBoundingClientRect();
+        tx = Math.min(Math.max(r.left + r.width * 0.5, 40), window.innerWidth - 60);
+        ty = Math.min(Math.max(r.top + 30, 40), window.innerHeight - 80);
+      }
+      hop();
     }, { passive: true });
     document.addEventListener('pointerleave', function () { buddy.classList.remove('is-on'); });
   }
