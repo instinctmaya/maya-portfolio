@@ -2218,7 +2218,7 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   margin: 0 0 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
   color: #F7C2D7; font-weight: 700;
 }
-.certgroup__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
+.certgroup__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); align-items: start; }
 @media (max-width: 900px) { .certgroup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .certgroup__grid { grid-template-columns: 1fr; } }
 /* ---- case studies ---- */
@@ -2494,7 +2494,7 @@ a,.live-link{color:#F18AB5 !important;}
 .skillset .skill{background:#881139 !important;border:1px solid rgba(241,138,181,.35) !important;border-radius:12px;padding:8px 4px;}
 .skillset .skill span{font-size:10px;color:#F18AB5 !important;}
 
-.xp__grid{display:grid;gap:14px;}
+.xp__grid{display:grid;gap:14px;align-items:start;}
 .xp__card{background:#A92355;border:1px solid rgba(241,138,181,.35);border-radius:16px;padding:18px;}
 .xp__title{margin:0 0 4px;font-size:19px;color:#F18AB5 !important;}
 .xp__role{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E9A8C0 !important;}
