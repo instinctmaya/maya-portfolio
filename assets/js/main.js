@@ -461,7 +461,16 @@
     if (a && a.getAttribute('href')) {
       var i = a.querySelector('img');
       e.preventDefault();
-      open([{ src: a.getAttribute('href'), alt: i ? i.alt : '', cap: i ? i.alt : '' }], 0);
+      var all = [].slice.call(document.querySelectorAll('.cert a')).filter(function (x) { return x.getAttribute('href'); });
+      var list = all.map(function (x) {
+        var im = x.querySelector('img');
+        var fig = x.closest('figure');
+        var fc = fig && fig.querySelector('figcaption');
+        var label = fc ? fc.textContent.replace(/\s+/g, ' ').replace(/Open\s*[↗\u2197]?/i, '').trim() : '';
+        return { src: x.getAttribute('href'), alt: im ? im.alt : '', cap: label || (im ? im.alt : '') };
+      });
+      var start = Math.max(0, all.indexOf(a));
+      open(list.length ? list : [{ src: a.getAttribute('href'), alt: i ? i.alt : '', cap: i ? i.alt : '' }], start);
       return;
     }
     if (lb && !lb.hidden && (e.target === lb || e.target === close)) shut();
@@ -985,7 +994,7 @@
       cta.href = deck.getAttribute('href');
       cta.target = '_blank';
       cta.rel = 'noopener';
-      cta.innerHTML = 'Open the full presentation <span aria-hidden="true">&#8599;</span>';
+      cta.innerHTML = 'View full campaign presentation <span aria-hidden="true">&#8599;</span>';
       skillsEl.parentNode.insertBefore(cta, skillsEl.nextSibling);
     }
 
