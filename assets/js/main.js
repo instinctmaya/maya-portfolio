@@ -927,6 +927,16 @@
       '<p class="case__role"><b>My role</b> ' + COPY[id].role + '</p>' +
       '<ul class="case__skills">' + COPY[id].skills.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul>' +
       '<button class="case__open" type="button" data-open-project="' + id + '">View project <span aria-hidden="true">&#8594;</span></button>';
+    if (cover) {
+      var cf = document.createElement('figure');
+      cf.className = 'case__coverfig';
+      var ci = document.createElement('img');
+      ci.src = cover.currentSrc || cover.getAttribute('src');
+      ci.alt = cover.alt || '';
+      ci.setAttribute('loading', 'eager');
+      cf.appendChild(ci);
+      intro.insertBefore(cf, intro.querySelector('.case__open'));
+    }
     if (title && title.parentNode) title.parentNode.insertBefore(intro, title.nextSibling);
 
     intro.querySelector('[data-open-project]').addEventListener('click', function () { openSheet(id, sec, title, chip, cover); });
@@ -939,8 +949,8 @@
     catEl.hidden = !chip;
     sumEl.textContent = copy.summary || '';
     skillsEl.innerHTML = (copy.skills || []).map(function (k) { return '<li>' + k + '</li>'; }).join('');
-    if (cover) { coverEl.src = cover.currentSrc || cover.getAttribute('src'); coverEl.alt = cover.alt || ''; sheet.querySelector('.sheet__cover').hidden = false; }
-    else { sheet.querySelector('.sheet__cover').hidden = true; }
+    /* the project's main image already sits on the step card; the sheet shows the rest of the set */
+    sheet.querySelector('.sheet__cover').hidden = true;
 
     bodyEl.innerHTML = '';
     [].slice.call(sec.children).forEach(function (k) {
@@ -993,8 +1003,11 @@
     }
 
     galEl.innerHTML = '';
+    var coverSrc = cover ? (cover.currentSrc || cover.getAttribute('src')) : '';
     var figs = [].slice.call(sec.querySelectorAll('figure')).filter(function (f) {
-      return f.querySelector('img') && !f.closest('.logos');
+      var im = f.querySelector('img');
+      if (!im || f.closest('.logos')) return false;
+      return (im.currentSrc || im.getAttribute('src')) !== coverSrc;
     });
     figs.forEach(function (f) {
       var im = f.querySelector('img');
@@ -1011,7 +1024,7 @@
       galEl.appendChild(b);
     });
     var galTitle = sheet.querySelector('.sheet__galtitle');
-    var showGal = figs.length > 1;
+    var showGal = figs.length > 0;
     galEl.hidden = !showGal;
     if (galTitle) galTitle.hidden = !showGal;
 
