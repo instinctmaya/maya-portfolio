@@ -2986,3 +2986,18 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 /* certificates: one consistent frame per document */
 .cert img{ aspect-ratio: 4 / 3; object-fit: contain; background: #5B0D28; }
 @media (max-width: 620px){ .cert img{ aspect-ratio: 4 / 3; } }
+
+/* ---------- v109: campaign and PR work leads, the story films sit in a compact gallery ---------- */
+.workgroup--compact{ margin-top: clamp(26px, 3.4vh, 40px); }
+.workgroup--compact .workgroup__title{ font-size: clamp(19px, 2.1vw, 26px); }
+.workgroup--compact .grid{ display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; }
+.workgroup--compact .card--cinema{ grid-column: span 1; display: block; }
+.workgroup--compact .card--cinema .widefilm,
+.workgroup--compact .card--cinema .shot{ max-width: 100% !important; width: 100% !important; aspect-ratio: 4 / 3 !important; }
+.workgroup--compact .card__index,
+.workgroup--compact .widefilm__cap{ display: none !important; }
+.workgroup--compact .card__title{ font-size: 13px; line-height: 1.3; }
+.workgroup--compact .chip{ font-size: 9.5px; }
+@media (max-width: 900px){
+  .workgroup--compact .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
