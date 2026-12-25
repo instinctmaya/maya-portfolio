@@ -2531,3 +2531,8 @@ a,.live-link{color:#773E43 !important;}
 .agarlygrid img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #D9A8AE;}
 .agarlygrid figcaption{margin:9px 2px 0;font-size:12.5px;line-height:1.5;color:#4A1D28;}
 @media (min-width:820px){.agarlygrid{grid-template-columns:1fr 1fr;}}
+/* v83: single-image case grid */
+.case__grid--one{grid-template-columns:1fr !important;}
+.case__grid--one figure{max-width:760px;}
+/* v83b: the About portrait uses the pointing pose so the hero illustration is not repeated */
+.about__portrait .pose--point,.pose--point{opacity:1 !important;position:relative !important;transform:none !important;width:100% !important;max-width:340px;margin:0 auto;display:block;}
