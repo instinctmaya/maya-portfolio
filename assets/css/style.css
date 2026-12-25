@@ -3141,3 +3141,7 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .designfig img{ width:100% !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; max-height:none !important; display:block; }
 .designfig figcaption{ line-height:1.4; padding:10px 14px 0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:rgba(247,194,215,.72); }
 @media (max-width: 700px){ .designgrid{ grid-template-columns:1fr; gap:18px; } }
+
+/* the design set fills its step: two even columns, no dead space */
+.designgrid{ display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:22px !important; width:100% !important; align-items:start; }
+@media (max-width: 700px){ .designgrid{ grid-template-columns:1fr !important; } }
