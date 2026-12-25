@@ -872,17 +872,17 @@
 
   var COPY = {
     'beyti-case': {
-      summary: 'A four-week launch for a new energy drink in a category that already has its leader: teaser, reveal, the AI ads, out-of-home and an activation programme.',
+      summary: 'Coursework: a four-week launch for a new energy drink in a category that already has its leader: teaser, reveal, the AI ads, out-of-home and an activation programme.',
       role: 'Concept, campaign direction, the AI ads, the campaign site',
       skills: ['Campaign strategy', 'Brand positioning', 'Creative concepts', 'AI video', 'Out-of-home']
     },
     'edita-case': {
-      summary: 'The activation half of the Beyti Energy launch: the Edita partnership, campus and supermarket activations, a booth and the highway boards.',
+      summary: 'Coursework: the activation half of the Beyti Energy launch: the Edita partnership, campus and supermarket activations, a booth and the highway boards.',
       role: 'The partnership idea, the activation plan, the boards, the activation video',
       skills: ['Brand collaboration', 'BTL activation', 'Sampling stations', 'Youth engagement']
     },
     'renewed-case': {
-      summary: 'A national tourism campaign that defines Egypt to Egyptians first, built on \u00ab\u0639\u0631\u0641\u0647\u0645 \u0628\u0644\u062f\u0643\u00bb as the Grand Egyptian Museum opens.',
+      summary: 'Coursework: a national tourism campaign that defines Egypt to Egyptians first, built on \u00ab\u0639\u0631\u0641\u0647\u0645 \u0628\u0644\u062f\u0643\u00bb as the Grand Egyptian Museum opens.',
       role: 'The campaign idea, the ad ideas, the deck and the designs, in a group of eight',
       skills: ['Campaign planning', 'Tourism promotion', 'Creative communication', 'Team collaboration']
     },
@@ -892,7 +892,7 @@
       skills: ['Media relations', 'Sponsor & partner outreach', 'Event coordination', 'Delegation logistics']
     },
     'agarly-case': {
-      summary: 'An identity built from nothing: one shield that has to hold clothes, cars, homes, groceries and rides, and still read as a logo.',
+      summary: 'Coursework: an identity built from nothing: one shield that has to hold clothes, cars, homes, groceries and rides, and still read as a logo.',
       role: 'The idea, the identity, the icons, the applications, the deck, the motion',
       skills: ['Branding', 'Visual identity', 'Creative direction', 'Motion']
     }
