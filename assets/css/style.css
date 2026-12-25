@@ -2295,3 +2295,11 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   .hero__inner .hero__maya { margin-top: 4px; }
   .hero__line .hero__script { font-size: .48em !important; }
 }
+
+/* ---- v72: the YLY step is two separate pieces ---- */
+.case__block + .case__block { margin-top: clamp(30px, 4.4vh, 52px); padding-top: clamp(22px, 3vh, 34px); border-top: 1px solid rgba(165,27,92,.22); }
+.case__sub {
+  margin: 0 0 clamp(12px, 1.6vh, 18px);
+  font-size: clamp(13px, 1.1vw, 16px); letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 800; color: #a51b5c;
+}
