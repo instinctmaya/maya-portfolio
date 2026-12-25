@@ -3193,21 +3193,3 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 
 /* the chess step's one line of role text */
 .case__lead{ margin:16px 0 0; font-size:15px; line-height:1.65; max-width:70ch; }
-
-/* v163: certificates legible at a glance, and the ad set sized like the work
-   (the nested 3x3 grids were rendering every certificate at 72px wide) */
-.certgroup__grid{ grid-template-columns: 1fr !important; }
-@media (min-width:861px){
-  #ai-ads .grid{ grid-template-columns: 1fr !important; }
-  /* two columns, every ad whole at its own shape: no letterbox bars, no crop, no tiny strip */
-  #ai-ads .films{ display:block !important; columns:2; column-gap:12px; padding:10px; }
-  #ai-ads .films .film{ break-inside:avoid; margin:0 0 12px; width:100%; }
-  #ai-ads .card .films .film:nth-child(1){ aspect-ratio: 16 / 9 !important; }
-  #ai-ads .card .films .film:nth-child(2){ aspect-ratio: 9 / 16 !important; }
-  #ai-ads .card .films .film:nth-child(3){ aspect-ratio: 9 / 16 !important; }
-  #ai-ads .card .films .film:nth-child(4){ aspect-ratio: 16 / 9 !important; }
-  #ai-ads .card .films .film:nth-child(5){ aspect-ratio: 16 / 9 !important; }
-  #ai-ads .card .films .film:nth-child(n+6){ aspect-ratio: 3 / 4 !important; }
-  #ai-ads .card .films .film video{ width:100% !important; height:100% !important; }
-  #ai-ads .card--cinema .widefilm{ width:420px !important; max-width:420px !important; aspect-ratio: 9 / 16 !important; margin:0 auto !important; }
-}
