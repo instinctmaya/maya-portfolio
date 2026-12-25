@@ -1799,3 +1799,40 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   .hero__big { font-size: 39vw; }
   .hero__script { font-size: 13vw; margin-bottom: -.30em; }
 }
+
+/* ---- the hero is the word and her, nothing else; depth comes from layers ---- */
+.hero { min-height: 92svh; justify-content: center; padding-top: clamp(80px, 12vh, 140px); padding-bottom: clamp(30px, 6vh, 70px); }
+.hero__inner { display: flex; flex-direction: column; justify-content: center; }
+.hero__title { margin: 0; }
+.hero__big {
+  text-shadow: 0 26px 60px rgba(226,38,126,.28), 0 4px 0 rgba(255,255,255,.35);
+  filter: drop-shadow(0 18px 40px rgba(180,10,80,.18));
+}
+.hero__script { text-shadow: 0 12px 26px rgba(226,38,126,.25); }
+.hero__maya { z-index: 4; }
+.hero__maya .pose { filter: drop-shadow(0 26px 40px rgba(150,10,70,.28)); }
+.hero__art { opacity: .10; z-index: 0; }
+
+/* calm entrance: the word is simply there, already moving */
+.hero__big { animation: wordFade .8s ease-out both, wordDrift 9s ease-in-out 1s infinite; }
+@keyframes wordFade { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes wordDrift {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0deg); }
+  33%      { transform: translate3d(-1.2%, -6px, 0) rotate(-.25deg); }
+  66%      { transform: translate3d(1.2%, 4px, 0) rotate(.25deg); }
+}
+.hero__mask { animation: none; }
+.hero__script-wrap { animation: scriptDrift 7s ease-in-out 1.2s infinite; }
+@keyframes scriptDrift { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+.hero__script { animation: wordFade .9s ease-out .25s both; }
+
+/* the intro strip sits below the fold, on the same pink */
+.intro {
+  position: relative; z-index: 2;
+  padding: clamp(26px, 5vh, 60px) var(--pad) clamp(30px, 6vh, 70px);
+  border-top: 1px solid rgba(226,38,126,.22);
+}
+.intro .hero__marquee { margin: 0 auto; max-width: var(--maxw); }
+.intro .hero__bottom { max-width: var(--maxw); margin: clamp(22px, 4vh, 44px) auto 0; }
+.intro .hero__marquee { animation: none; }
+.intro .hero__lede, .intro .hero__actions, .intro .hero__tools { animation: none; }
