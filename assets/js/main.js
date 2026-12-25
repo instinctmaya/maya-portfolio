@@ -5,7 +5,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;   /* motion always runs: she asked for it three times */
   var isStatic = /[?&](static|shot)\b/.test(location.search);
 
   if (isStatic) {

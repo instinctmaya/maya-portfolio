@@ -526,12 +526,7 @@ html.no-motion .badge svg,
 html.no-motion .band__track,
 html.no-motion .nav__mark .dot { animation: none !important; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero__glow, .band__track, .nav__mark .dot, .badge svg { animation: none !important; }
-  * { transition-duration: .01ms !important; }
-}
+
 
 /* =========================================================
    v2 — classification lines, proof lines, extra motion
@@ -593,11 +588,7 @@ html.no-motion .nav__mark .dot { animation: none !important; }
 .card__title { transition: color .4s var(--ease); }
 @media (hover: hover) { .card:hover .card__title { color: var(--lime); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .grid::before { animation: none; }
-  .card::before { transition: none; transform: scaleX(1); }
-  .card:hover { transform: none; }
-}
+
 
 /* two call-to-action buttons side by side, stacked on a narrow phone */
 .live-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-self: flex-start; }
@@ -617,9 +608,7 @@ html.no-motion .nav__mark .dot { animation: none !important; }
 @media (hover: hover) {
   .strip img:hover { filter: saturate(1.06) contrast(1.04); transform: scale(1.015); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .strip img, .strip img:hover { transition: none; transform: none; }
-}
+
 
 /* three-up strip: keeps the row full instead of leaving a dead cell */
 .strip--three { grid-template-columns: repeat(3, 1fr); }
@@ -740,11 +729,7 @@ html.no-motion .workgroup__title::after { transform: scaleX(1); }
 /* 3. stills drift against the scroll */
 [data-drift] { will-change: transform; }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__title .line { animation: nameInSoft .6s ease-out both !important; }
-  .workgroup__title::after, .section__title::after { transition: none; transform: scaleX(1); }
-  [data-drift] { transform: none !important; }
-}
+
 
 
 /* ============ direction pass: blue joins the green, a film opens the page ============ */
@@ -795,10 +780,7 @@ body::before {
 
 /* the workgroup titles keep the lime, the rules now run lime into blue (see above) */
 
-@media (prefers-reduced-motion: reduce) {
-  body::after { animation: curtain .35s linear forwards; }
-  body::before { display: none; }
-}
+
 
 
 /* ---- Out of home, organised: brand groups, even tiles, one caption shape ---- */
@@ -999,10 +981,7 @@ html.no-motion .hero__script, html.no-motion .hero__big {
   animation: none !important; opacity: 1 !important; transform: none !important;
   filter: none !important; clip-path: none !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero__script { animation: nameInSoft .5s ease-out both; }
-  .hero__big { animation: nameInSoft .6s ease-out both; }
-}
+
 
 /* ---- the four disciplines as one band, not a list ---- */
 .hero__marquee {
@@ -1026,7 +1005,7 @@ html.no-motion .hero__script, html.no-motion .hero__big {
 .hero__marquee-track i { font-style: normal; color: var(--pink); font-size: .9em; }
 @keyframes marq { to { transform: translateX(-50%); } }
 html.no-motion .hero__marquee-track { animation: none; }
-@media (prefers-reduced-motion: reduce) { .hero__marquee-track { animation: none; } }
+
 
 /* ---- the opening sweep and the section rules now run pink ---- */
 body::before {
@@ -1237,7 +1216,7 @@ body { letter-spacing: .002em; }
 .areas > .area:nth-child(4) { --d: .18s; }
 .areas > .area:nth-child(5) { --d: .24s; }
 
-@media (prefers-reduced-motion: reduce) { .reveal { transform: none; } }
+
 
 /* =========================================================
    TITLE ENTRANCE + EVEN ROWS
@@ -1257,10 +1236,7 @@ body { letter-spacing: .002em; }
   transform-origin: 50% 60%;
 }
 html.no-motion .section__title, html.no-motion .workgroup__title { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  .section.in .section__title, .workgroup.in .workgroup__title,
-  .panel.is-open .section__title, .panel.is-open .workgroup__title { animation: none; }
-}
+
 
 /* even rows, tight gutters, every card the same height in its row */
 .grid { gap: clamp(12px, 1.2vw, 18px); align-items: stretch; }
@@ -1377,7 +1353,7 @@ body::after { background: #ffd7e7; }
 .panel.is-open .certs .cert:nth-child(5) { animation-delay: .41s; }
 .panel.is-open .certs .cert:nth-child(6) { animation-delay: .50s; }
 .panel.is-open .certs .cert:nth-child(7) { animation-delay: .59s; }
-@media (prefers-reduced-motion: reduce) { .panel.is-open .certs .cert { animation: none; } }
+
 @media (max-width: 760px) {
   .certs .cert:nth-child(1) { --ox: -70px; --oy: 70px; }
   .certs .cert:nth-child(2) { --ox: 60px; --oy: -70px; }
@@ -1397,10 +1373,7 @@ body::after { background: #ffd7e7; }
 .workgroup.in .ooh__box, .panel.is-open .certs .cert a {
   animation: frameIn .95s cubic-bezier(.22,.61,.36,1) both;
 }
-@media (prefers-reduced-motion: reduce) {
-  .card.in .slot, .card.in .widefilm, .card.in .liveimg, .card.in .film,
-  .workgroup.in .ooh__box, .panel.is-open .certs .cert a { animation: none; }
-}
+
 .hero__big { letter-spacing: -.045em; }
 @media (max-width: 860px) { .hero__big { font-size: clamp(3.6rem, 16.5vw, 7rem); } }
 
@@ -1464,10 +1437,7 @@ p, li, figcaption, .card__desc, .card__proof, .section__note, .workgroup__note, 
   animation: titleOut 1.15s cubic-bezier(.16,.84,.24,1) both;
   transform-origin: 50% 60%;
 }
-@media (prefers-reduced-motion: reduce) {
-  .areas.is-live .area { animation: none; }
-  .section__title.is-live, .workgroup__title.is-live { animation: none; }
-}
+
 @media (max-width: 760px) {
   .area__img { width: 74px; bottom: 12px; right: 12px; }
   .area__parts { padding-right: 92px; }
