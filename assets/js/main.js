@@ -904,9 +904,6 @@
     d.appendChild(dt); d.appendChild(dd);
     return d;
   }
-  /* v154: the work leads. A project keeps what it is and what she did; the rest of the prose goes. */
-  var KEEP_ROWS = { 'the brief': 1, 'my role': 1, 'quick impact': 1 };
-  function keep(label) { return !!KEEP_ROWS[label.toLowerCase()]; }
   function head(text) {
     var h = document.createElement('h3');
     h.className = 'sheet__sub';
@@ -962,7 +959,7 @@
       if (k.classList.contains('case__blocks')) {
         [].slice.call(k.querySelectorAll('.case__four')).forEach(function (f) {
           var lab = f.querySelector('.case__label'), pp = f.querySelector('p, ul');
-          if (lab && pp && keep(lab.textContent.trim())) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
+          if (lab && pp) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
         });
         return;
       }
@@ -971,7 +968,7 @@
         if (sub) bodyEl.appendChild(head(sub.textContent.trim()));
         [].slice.call(k.querySelectorAll('.case__four')).forEach(function (f) {
           var lab = f.querySelector('.case__label'), pp = f.querySelector('p, ul');
-          if (lab && pp && keep(lab.textContent.trim())) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
+          if (lab && pp) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
         });
         [].slice.call(k.children).forEach(function (c) {
           if (c.tagName === 'P') {
