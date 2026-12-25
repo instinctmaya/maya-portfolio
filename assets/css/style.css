@@ -2833,3 +2833,124 @@ figure.is-gallery:focus-visible{ outline: 2px solid #F18AB5; outline-offset: 3px
 .lb{ background: rgba(44,5,20,.975) !important; backdrop-filter: blur(8px); padding-bottom: 84px; }
 .lb__img{ border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(241,138,181,.22); }
 @media (max-width: 620px){ .lb{ padding-bottom: 96px; } }
+
+/* =========================================================
+   v100 — professional pass: hero line, skills, project cards
+   and the project sheet
+   ========================================================= */
+.hero__quote{
+  margin: 14px 0 0; max-width: 34ch;
+  font-size: clamp(15px, 1.5vw, 19px); line-height: 1.35; color: rgba(247,194,215,.86);
+}
+.hero__quote em{ color: #F18AB5; }
+
+.skills__heading{
+  font-size: clamp(20px, 2.4vw, 30px); color: #F7C2D7; margin: 0 0 4px;
+}
+.skillsets{ margin-top: 18px; }
+
+/* the card: summary, role, skills, one clear action */
+.case__intro{
+  display: grid; gap: 12px;
+  margin: 14px 0 18px; padding: 18px clamp(14px, 2vw, 22px);
+  border-radius: 18px; background: rgba(66,16,37,.55);
+  border: 1px solid rgba(241,138,181,.28);
+}
+.case__summary{ margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.55; color: #F7C2D7; max-width: 62ch; }
+.case__role{ margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(247,194,215,.82); }
+.case__role b{ color: #F18AB5; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; margin-right: 8px; }
+.case__skills{ list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.case__skills li{
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  color: #F7C2D7; border: 1px solid rgba(241,138,181,.42); border-radius: 999px; padding: 6px 11px;
+}
+.case__open{
+  justify-self: start; display: inline-flex; align-items: center; gap: 9px;
+  padding: 11px 20px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #A92355; color: #FFF0F5; font: inherit; font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; transition: background .3s ease, transform .3s ease;
+}
+.case__open:hover{ background: #F18AB5; color: #421025; transform: translateY(-2px); }
+
+/* the project sheet */
+.sheet{ position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: clamp(10px, 2vw, 28px); background: rgba(30,3,14,.92); backdrop-filter: blur(8px); }
+.sheet[hidden]{ display: none !important; }
+.sheet__panel{
+  position: relative; width: min(1000px, 100%); max-height: 100%;
+  background: #5B0D28; border: 1px solid rgba(241,138,181,.3); border-radius: 22px;
+  overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.55);
+}
+.sheet__scroll{ max-height: min(92vh, 100%); overflow-y: auto; padding: clamp(20px, 3vw, 42px); }
+.sheet__close{
+  position: absolute; top: 12px; right: 12px; z-index: 3;
+  width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(247,194,215,.5); background: rgba(66,16,37,.85); color: #F7C2D7; font-size: 22px; line-height: 1;
+}
+.sheet__close:hover{ background: #A92355; color: #FFF0F5; }
+.sheet__cat{ margin: 0 0 8px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #F18AB5; font-weight: 700; }
+.sheet__title{ margin: 0 0 10px; font-size: clamp(26px, 4vw, 44px); line-height: 1.02; color: #F7C2D7; }
+.sheet__summary{ margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; color: rgba(247,194,215,.9); max-width: 68ch; }
+.sheet__skills{ list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; }
+.sheet__skills li{ font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: #F7C2D7; border: 1px solid rgba(241,138,181,.42); border-radius: 999px; padding: 5px 10px; }
+.sheet__cover{ margin: 20px 0 8px; border-radius: 16px; overflow: hidden; background: #421025; }
+.sheet__cover[hidden]{ display: none !important; }
+.sheet__cover img{ width: 100%; height: auto; display: block; }
+.sheet__row{ padding: 16px 0; border-top: 1px solid rgba(241,138,181,.2); }
+.sheet__row h4{ margin: 0 0 6px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #F18AB5; }
+.sheet__row div{ font-size: 15px; line-height: 1.65; color: #F7C2D7; }
+.sheet__sub{ margin: 26px 0 8px; font-size: clamp(18px, 2.2vw, 24px); color: #F7C2D7; }
+.sheet__p{ margin: 0 0 12px; font-size: 15px; line-height: 1.7; color: rgba(247,194,215,.92); max-width: 70ch; }
+.sheet__link{ margin: 18px 0 0; }
+.sheet__galtitle{ margin: 28px 0 12px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #F18AB5; }
+.sheet__gallery{ display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.sheet__thumb{ padding: 0; border: 1px solid rgba(241,138,181,.28); border-radius: 12px; overflow: hidden; background: #421025; cursor: zoom-in; aspect-ratio: 4/3; }
+.sheet__thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.sheet__foot{ margin-top: 26px; display: flex; justify-content: flex-start; }
+.sheet__done{ padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(241,138,181,.5); background: transparent; color: #F7C2D7; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.sheet__done:hover{ background: #A92355; color: #FFF0F5; }
+
+/* the sheet replaces the long blocks on the page once JS is running */
+html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__line{ display: none; }
+@media (min-width: 900px){
+  .sheet__body{ columns: 1; }
+}
+
+/* motion category: two pieces that open where they live */
+.grid--jump{ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.jumpcard{
+  display: grid; gap: 6px; text-decoration: none;
+  border-radius: 18px; overflow: hidden; background: rgba(66,16,37,.6);
+  border: 1px solid rgba(241,138,181,.3); transition: transform .4s ease, border-color .4s ease;
+}
+.jumpcard:hover{ transform: translateY(-3px); border-color: rgba(241,138,181,.6); }
+.jumpcard__thumb{ position: relative; display: block; aspect-ratio: 16/10; background: #421025; }
+.jumpcard__thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.jumpcard__thumb .film__btn{ position: absolute; inset: auto 12px 12px auto; }
+.jumpcard b{ padding: 0 14px; font-size: 14px; color: #F7C2D7; }
+.jumpcard > span:last-child{ padding: 0 14px 14px; font-size: 11.5px; letter-spacing: .06em; color: rgba(247,194,215,.72); }
+
+/* contact: the closing line */
+.contact__close{
+  margin: 26px 0 0; font-size: clamp(16px, 1.9vw, 21px); line-height: 1.4;
+  color: #881139; font-weight: 700; max-width: 34ch;
+}
+
+/* the sheet's own call to action: the full deck */
+.sheet__cta{
+  display: inline-flex; align-items: center; gap: 9px; margin: 14px 0 4px;
+  padding: 11px 20px; border-radius: 999px; text-decoration: none;
+  background: #A92355; color: #FFF0F5; font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  transition: background .3s ease, transform .3s ease;
+}
+.sheet__cta:hover{ background: #F18AB5; color: #421025; transform: translateY(-2px); }
+
+/* the sheet goes full-screen on a phone so the close button is always reachable */
+@media (max-width: 700px){
+  .sheet{ padding: 0; }
+  .sheet__panel{ width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; }
+  .sheet__scroll{ max-height: 100%; padding: 64px 18px 28px; }
+  .sheet__close{ position: fixed; top: 10px; right: 10px; }
+  .sheet__title{ font-size: clamp(24px, 7vw, 34px); }
+}
+.sheet__gallery[hidden], .sheet__galtitle[hidden]{ display: none !important; }

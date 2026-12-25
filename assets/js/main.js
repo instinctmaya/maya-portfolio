@@ -347,6 +347,14 @@
       if (e.key === 'ArrowLeft') show(i - 1);
     });
     show(0, false);
+    /* jump links (used by the motion category) land on the right step */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-jump]') : null;
+      if (!a) return;
+      var target = document.getElementById(a.getAttribute('data-jump'));
+      var idx = steps.indexOf(target);
+      if (idx > -1) { e.preventDefault(); show(idx, true); }
+    });
     var m = (location.hash || '').match(/^#step-(\d+)$/);
     if (m) show(parseInt(m[1], 10) - 1, false);
   })();
@@ -834,4 +842,188 @@
       document.dispatchEvent(new CustomEvent('stepadvance', { detail: { dir: dir } }));
     });
   }, true);
+})();
+
+/* =========================================================
+   v100 — every project opens as a presentation: summary and
+   role on the card, the full brief inside the sheet.
+   ========================================================= */
+(function () {
+  var sheet = document.getElementById('projectSheet');
+  if (!sheet) return;
+  var titleEl = sheet.querySelector('.sheet__title');
+  var catEl = sheet.querySelector('.sheet__cat');
+  var sumEl = sheet.querySelector('.sheet__summary');
+  var skillsEl = sheet.querySelector('.sheet__skills');
+  var coverEl = sheet.querySelector('.sheet__cover img');
+  var bodyEl = sheet.querySelector('.sheet__body');
+  var galEl = sheet.querySelector('.sheet__gallery');
+  var closeEl = sheet.querySelector('.sheet__close');
+  var doneEl = sheet.querySelector('.sheet__done');
+
+  var COPY = {
+    'beyti-case': {
+      summary: 'A four-week launch for a new energy drink in a category that already has its leader: teaser, reveal, ten AI ad films, out-of-home and an activation programme.',
+      role: 'Concept, campaign direction, the AI films, the campaign site',
+      skills: ['Campaign strategy', 'Brand positioning', 'Creative concepts', 'AI video', 'Out-of-home']
+    },
+    'edita-case': {
+      summary: 'The activation half of the Beyti Energy launch: the Edita partnership, campus and supermarket activations, a booth and the highway boards.',
+      role: 'The partnership idea, the activation plan, the boards, the activation film',
+      skills: ['Brand collaboration', 'BTL activation', 'Sampling stations', 'Youth engagement']
+    },
+    'renewed-case': {
+      summary: 'A national tourism campaign that defines Egypt to Egyptians first, built on \u00ab\u0639\u0631\u0641\u0647\u0645 \u0628\u0644\u062f\u0643\u00bb as the Grand Egyptian Museum opens.',
+      role: 'The campaign idea, the ad ideas, the deck and the designs, in a group of eight',
+      skills: ['Campaign planning', 'Tourism promotion', 'Creative communication', 'Team collaboration']
+    },
+    'yly-case': {
+      summary: 'PR and community work for a national youth initiative: press invitations, sponsor outreach and delegation logistics on the day.',
+      role: 'PR team, organising side',
+      skills: ['Media relations', 'Sponsor & partner outreach', 'Event coordination', 'Delegation logistics']
+    },
+    'agarly-case': {
+      summary: 'An identity built from nothing: one shield that has to hold clothes, cars, homes, groceries and rides, and still read as a logo.',
+      role: 'The idea, the identity, the icons, the applications, the deck, the motion',
+      skills: ['Branding', 'Visual identity', 'Creative direction', 'Motion']
+    }
+  };
+
+  document.documentElement.classList.add('js-sheet');
+
+  function row(label, html) {
+    var d = document.createElement('div');
+    d.className = 'sheet__row';
+    var dt = document.createElement('h4');
+    dt.textContent = label;
+    var dd = document.createElement('div');
+    dd.innerHTML = html;
+    d.appendChild(dt); d.appendChild(dd);
+    return d;
+  }
+  function head(text) {
+    var h = document.createElement('h3');
+    h.className = 'sheet__sub';
+    h.textContent = text;
+    return h;
+  }
+
+  Object.keys(COPY).forEach(function (id) {
+    var coverImg = document.querySelector('#' + id + ' .case__hero img, #' + id + ' .case__grid img, #' + id + ' .agarlygrid img');
+    if (coverImg) { coverImg.setAttribute('loading', 'eager'); coverImg.setAttribute('fetchpriority', 'high'); }
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    var title = sec.querySelector('.workgroup__title');
+    var chip = title && title.querySelector('.chip');
+    var cover = sec.querySelector('.case__hero img') || sec.querySelector('.case__grid img') || sec.querySelector('.agarlygrid img');
+
+    var intro = document.createElement('div');
+    intro.className = 'case__intro reveal in';
+    intro.innerHTML =
+      '<p class="case__summary">' + COPY[id].summary + '</p>' +
+      '<p class="case__role"><b>My role</b> ' + COPY[id].role + '</p>' +
+      '<ul class="case__skills">' + COPY[id].skills.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul>' +
+      '<button class="case__open" type="button" data-open-project="' + id + '">View project <span aria-hidden="true">&#8594;</span></button>';
+    if (title && title.parentNode) title.parentNode.insertBefore(intro, title.nextSibling);
+
+    intro.querySelector('[data-open-project]').addEventListener('click', function () { openSheet(id, sec, title, chip, cover); });
+  });
+
+  function openSheet(id, sec, title, chip, cover) {
+    var copy = COPY[id] || {};
+    titleEl.textContent = title ? title.childNodes[0].textContent.trim() : '';
+    catEl.textContent = chip ? chip.textContent.trim() : '';
+    catEl.hidden = !chip;
+    sumEl.textContent = copy.summary || '';
+    skillsEl.innerHTML = (copy.skills || []).map(function (k) { return '<li>' + k + '</li>'; }).join('');
+    if (cover) { coverEl.src = cover.currentSrc || cover.getAttribute('src'); coverEl.alt = cover.alt || ''; sheet.querySelector('.sheet__cover').hidden = false; }
+    else { sheet.querySelector('.sheet__cover').hidden = true; }
+
+    bodyEl.innerHTML = '';
+    [].slice.call(sec.children).forEach(function (k) {
+      if (k.classList.contains('workgroup__title') || k.classList.contains('case__intro')) return;
+      if (k.classList.contains('case__grid') || k.classList.contains('agarlygrid') || k.classList.contains('logos')) return;
+      if (k.classList.contains('case__blocks')) {
+        [].slice.call(k.querySelectorAll('.case__four')).forEach(function (f) {
+          var lab = f.querySelector('.case__label'), pp = f.querySelector('p');
+          if (lab && pp) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
+        });
+        return;
+      }
+      if (k.classList.contains('case__block')) {
+        var sub = k.querySelector('.case__sub');
+        if (sub) bodyEl.appendChild(head(sub.textContent.trim()));
+        [].slice.call(k.querySelectorAll('.case__four')).forEach(function (f) {
+          var lab = f.querySelector('.case__label'), pp = f.querySelector('p');
+          if (lab && pp) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
+        });
+        [].slice.call(k.children).forEach(function (c) {
+          if (c.tagName === 'P') {
+            var pEl = document.createElement('p');
+            pEl.className = 'sheet__p';
+            pEl.innerHTML = c.innerHTML;
+            bodyEl.appendChild(pEl);
+          }
+        });
+        return;
+      }
+      if (k.classList.contains('case__line')) {
+        var link = document.createElement('p');
+        link.className = 'sheet__link';
+        link.innerHTML = k.innerHTML;
+        bodyEl.appendChild(link);
+      }
+    });
+
+    /* the full presentation, when the project has one */
+    var oldCta = sheet.querySelector('.sheet__cta');
+    if (oldCta) oldCta.remove();
+    var deck = sec.querySelector('.case__line a');
+    if (deck) {
+      var cta = document.createElement('a');
+      cta.className = 'sheet__cta';
+      cta.href = deck.getAttribute('href');
+      cta.target = '_blank';
+      cta.rel = 'noopener';
+      cta.innerHTML = 'Open the full presentation <span aria-hidden="true">&#8599;</span>';
+      skillsEl.parentNode.insertBefore(cta, skillsEl.nextSibling);
+    }
+
+    galEl.innerHTML = '';
+    var figs = [].slice.call(sec.querySelectorAll('figure')).filter(function (f) {
+      return f.querySelector('img') && !f.closest('.logos');
+    });
+    figs.forEach(function (f) {
+      var im = f.querySelector('img');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sheet__thumb';
+      b.innerHTML = '<img alt="" loading="lazy" />';
+      b.querySelector('img').src = im.currentSrc || im.getAttribute('src');
+      b.querySelector('img').alt = im.alt || '';
+      b.addEventListener('click', function () {
+        shutSheet();
+        setTimeout(function () { f.click(); }, 60);
+      });
+      galEl.appendChild(b);
+    });
+    var galTitle = sheet.querySelector('.sheet__galtitle');
+    var showGal = figs.length > 1;
+    galEl.hidden = !showGal;
+    if (galTitle) galTitle.hidden = !showGal;
+
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    sheet.querySelector('.sheet__scroll').scrollTop = 0;
+    if (closeEl) closeEl.focus({ preventScroll: true });
+  }
+
+  function shutSheet() {
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+  }
+  if (closeEl) closeEl.addEventListener('click', shutSheet);
+  if (doneEl) doneEl.addEventListener('click', shutSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) shutSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) shutSheet(); });
 })();
