@@ -3065,3 +3065,10 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   will-change: auto !important;
 }
 .buddy, #buddy { display: none !important; }
+
+/* the hero avatar never leaves the hero: it must not float over artwork */
+.hero__maya.is-travelling {
+  position: relative !important; top: auto !important; right: auto !important;
+  bottom: auto !important; transform: none !important; z-index: 4 !important;
+  height: clamp(150px, 17vw, 250px) !important; opacity: 1 !important;
+}

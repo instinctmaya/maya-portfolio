@@ -275,7 +275,9 @@
     var ticking2 = false;
     function travel() {
       var y = window.scrollY || window.pageYOffset;
-      heroFig.classList.toggle('is-travelling', y > window.innerHeight * 0.62);
+      /* she stays in the hero: a fixed avatar floated over the work and covered
+         the billboards, so she now scrolls away with the hero instead */
+      heroFig.classList.remove('is-travelling');
       ticking2 = false;
     }
     window.addEventListener('scroll', function () {
