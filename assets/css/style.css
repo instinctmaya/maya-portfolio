@@ -1681,3 +1681,22 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   .about__portrait { max-width: 200px; margin: 8px auto 0; }
   .about__portrait .pose-pair { aspect-ratio: 462 / 1050; }
 }
+
+/* she comes down the page with her and goes back up: fixed once the hero is past */
+.hero__maya.is-travelling {
+  position: fixed; right: clamp(6px, 2vw, 26px); top: 50%; bottom: auto;
+  transform: translateY(-50%); z-index: 800; margin: 0;
+  height: clamp(120px, 13vw, 190px);
+  pointer-events: none;
+  filter: drop-shadow(0 16px 30px rgba(226,38,126,.22));
+  transition: opacity .5s ease;
+}
+.hero__maya.is-travelling .pose { height: 100%; }
+@media (max-width: 860px) {
+  .hero__maya.is-travelling { right: 4px; top: auto; bottom: 74px; transform: none; height: 104px; opacity: .92; }
+}
+
+/* the hero face needs weight: the serif has one cut, so it gets a stroke to thicken it */
+.hero__big { -webkit-text-stroke: clamp(1px, .09vw, 2.2px) currentColor; paint-order: stroke fill; }
+.hero__script { -webkit-text-stroke: .7px currentColor; paint-order: stroke fill; }
+.hero__big, .hero__script { font-synthesis: weight; }

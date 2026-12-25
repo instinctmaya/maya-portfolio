@@ -328,4 +328,19 @@
     }, { passive: true });
     document.addEventListener('pointerleave', function () { buddy.classList.remove('is-on'); });
   }
+
+  /* ---- 13. she travels with the page, down and back up ---- */
+  var heroFig = document.querySelector('.hero__maya');
+  if (heroFig) {
+    var ticking2 = false;
+    function travel() {
+      var y = window.scrollY || window.pageYOffset;
+      heroFig.classList.toggle('is-travelling', y > window.innerHeight * 0.62);
+      ticking2 = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking2) { ticking2 = true; requestAnimationFrame(travel); }
+    }, { passive: true });
+    travel();
+  }
 })();
