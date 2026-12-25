@@ -1462,3 +1462,18 @@ body {
     linear-gradient(180deg, #ffc9df, #ffdcea 62%, #ffe6f0); }
 .nav { background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .areas { }
+
+/* the hero word: letters rise out of a mask, settle from slightly larger, "the" lands after */
+.hero__mask { display: block; overflow: hidden; padding: 0 .06em .1em; margin: 0 -.06em; }
+.hero__big { animation: wordRise 1.35s cubic-bezier(.16,.84,.24,1) .08s both; transform-origin: 50% 100%; }
+@keyframes wordRise {
+  0%   { opacity: 0; transform: translateY(112%) scale(1.10); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero__script { animation: scriptIn 1.05s cubic-bezier(.16,.84,.24,1) .62s both; }
+.hero__marquee { animation: frameIn 1.1s cubic-bezier(.22,.61,.36,1) .8s both; }
+.hero__lede { animation: frameIn 1.1s cubic-bezier(.22,.61,.36,1) .95s both; }
+.hero__actions { animation: frameIn 1.1s cubic-bezier(.22,.61,.36,1) 1.05s both; }
+.hero__tools { animation: frameIn 1.1s cubic-bezier(.22,.61,.36,1) 1.15s both; }
+.hero__kicker { animation: frameIn .9s cubic-bezier(.22,.61,.36,1) both; }
