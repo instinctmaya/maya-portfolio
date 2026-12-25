@@ -2954,3 +2954,31 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   .sheet__title{ font-size: clamp(24px, 7vw, 34px); }
 }
 .sheet__gallery[hidden], .sheet__galtitle[hidden]{ display: none !important; }
+
+/* ---------- v105: shorter sheets, points, numbers, contact CTA, cert wall ---------- */
+.sheet__row ul.case__points{ margin: 2px 0 0; padding: 0; list-style: none; }
+.sheet__row ul.case__points li{ position: relative; padding-left: 16px; margin: 0 0 6px; font-size: 15px; line-height: 1.55; color: #F7C2D7; }
+.sheet__row ul.case__points li:last-child{ margin-bottom: 0; }
+.sheet__row ul.case__points li::before{ content: ""; position: absolute; left: 1px; top: .58em; width: 4px; height: 4px; border-radius: 50%; background: #F18AB5; }
+.sheet__row:has(ul.case__points) div{ font-size: 15px; }
+
+.work__nums{ margin: 10px 0 0; font-size: 13px; line-height: 1.6; letter-spacing: .01em; color: rgba(247,194,215,.82); }
+.work__nums b{ display: block; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #F18AB5; margin-bottom: 3px; }
+
+.contact__cta{ margin: 16px 0 0; font-size: clamp(17px, 1.3vw + 12px, 22px); font-weight: 600; color: #F7C2D7; }
+.contact__go{ margin: 16px 0 4px; }
+.contact__go .btn{ display: inline-block; padding: 14px 28px; border-radius: 999px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+
+/* certificates: the document is the visual, the caption is a label */
+.cert a{ position: relative; }
+.cert__open{ display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(241,138,181,.55);
+  color: #F18AB5; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; vertical-align: 1px; }
+.cert a:hover + figcaption .cert__open, .cert a:focus-visible + figcaption .cert__open{ background: #A92355; color: #FFF0F5; border-color: #A92355; }
+.cert figcaption{ margin-top: 8px !important; font-size: 11.5px !important; line-height: 1.45 !important; color: rgba(247,194,215,.62) !important; }
+.cert figcaption b{ display: inline !important; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .02em; }
+.cert figcaption b::after{ content: " \00B7 "; opacity: .55; }
+.cert__year{ font-size: 11px; opacity: .8; }
+@media (max-width: 620px){
+    .certs{ gap: 22px; }
+  .cert img{ width: 100%; }
+}

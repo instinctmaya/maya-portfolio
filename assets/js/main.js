@@ -945,7 +945,7 @@
       if (k.classList.contains('case__grid') || k.classList.contains('agarlygrid') || k.classList.contains('logos')) return;
       if (k.classList.contains('case__blocks')) {
         [].slice.call(k.querySelectorAll('.case__four')).forEach(function (f) {
-          var lab = f.querySelector('.case__label'), pp = f.querySelector('p');
+          var lab = f.querySelector('.case__label'), pp = f.querySelector('p, ul');
           if (lab && pp) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
         });
         return;
@@ -954,7 +954,7 @@
         var sub = k.querySelector('.case__sub');
         if (sub) bodyEl.appendChild(head(sub.textContent.trim()));
         [].slice.call(k.querySelectorAll('.case__four')).forEach(function (f) {
-          var lab = f.querySelector('.case__label'), pp = f.querySelector('p');
+          var lab = f.querySelector('.case__label'), pp = f.querySelector('p, ul');
           if (lab && pp) bodyEl.appendChild(row(lab.textContent.trim(), pp.innerHTML));
         });
         [].slice.call(k.children).forEach(function (c) {
