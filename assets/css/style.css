@@ -3156,3 +3156,15 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 
 /* a figure she has not given yet reads as a placeholder, not a claim */
 .tbd{ color:rgba(247,194,215,.45); letter-spacing:.06em; }
+
+/* ---- v156: the work is the biggest thing on the page. Media runs the full width of its column. ---- */
+.case__intro .case__coverfig{ max-width:none !important; margin-left:0 !important; margin-right:0 !important; }
+.case__intro .case__coverfig img{ width:100% !important; height:auto !important; }
+.agarlygrid figure{ max-width:none !important; }
+.widefilm.case__film{ max-width:none !important; }
+.sheet__gallery{ grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)) !important; gap:14px !important; }
+.sheet__thumb img{ width:100% !important; height:auto !important; }
+@media (max-width: 760px){
+  .sheet__gallery{ grid-template-columns:1fr !important; }
+}
+.vgrid .widefilm.is-portrait{ max-width:none !important; }
