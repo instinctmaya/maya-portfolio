@@ -1403,3 +1403,33 @@ body::after { background: #ffd7e7; }
 }
 .hero__big { letter-spacing: -.045em; }
 @media (max-width: 860px) { .hero__big { font-size: clamp(3.6rem, 16.5vw, 7rem); } }
+
+/* =========================================================
+   LEGIBILITY — nothing thin, nothing pale on pale.
+   ========================================================= */
+body { font-weight: 500; }
+p, li, figcaption, .card__desc, .card__proof, .section__note, .workgroup__note, .hero__lede, .card__role, .prlist span {
+  color: rgba(43,15,30,.9); font-weight: 500;
+}
+.label, .hero__kicker, .area__parts, .card__term span, .prlist span, .panel__name, .card__year, .contact__k, .hero__tools, .hero__marquee-track {
+  font-weight: 600; color: rgba(43,15,30,.78);
+}
+.area__parts, .hero__tools { color: rgba(43,15,30,.7); }
+.section__title, .workgroup__title, .card__title, .contact__title { font-weight: 700; letter-spacing: -.015em; }
+.section__title em, .workgroup__title em { font-weight: 400; }
+.card__title { font-size: clamp(1.25rem, 1.5vw, 1.6rem); }
+.nav__links a { font-weight: 600; color: rgba(43,15,30,.82); }
+.nav__mark { font-weight: 700; color: #2b0f1e; }
+.btn { font-weight: 700; }
+.btn--ghost { color: #2b0f1e; border-color: rgba(43,15,30,.35); }
+.panel__name { color: var(--pink); font-weight: 700; }
+.panel__back { font-weight: 700; }
+.card__proof b, .card__term span { color: #2b0f1e; }
+.contact, .contact p, .contact a, .contact__lede, .contact .label, .contact__title { font-weight: 600; }
+.contact__lede, .contact p, .contact a { font-weight: 500; }
+.cert figcaption { color: rgba(43,15,30,.85); font-weight: 500; }
+.cert figcaption b { font-weight: 700; color: #2b0f1e; }
+@media (max-width: 760px) {
+  .section__title, .workgroup__title { font-weight: 700; }
+  .card__desc, .card__proof, .section__note, .workgroup__note { font-size: 15px; }
+}
