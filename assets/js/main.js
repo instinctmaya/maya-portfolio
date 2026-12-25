@@ -519,6 +519,7 @@
     /* ---------- 3. sections arrive with weight, images unmask ---------- */
     var heads = gsap.utils.toArray('.section__title, .work .work__note, .contact__lede');
     heads.forEach(function (el) {
+      if (el.classList.contains('section__title') && el.closest('.work')) return;
       gsap.from(el, {
         y: 54, opacity: 0, skewY: 2.4, duration: 1,
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
@@ -532,12 +533,51 @@
       });
     });
 
-    /* the work heading slides horizontally as you scroll into it */
+    /* the work heading: the hero's kinetic letter treatment, on scroll */
     var workTitle = document.querySelector('.work .section__title');
     if (workTitle) {
-      gsap.fromTo(workTitle, { xPercent: -12 }, {
-        xPercent: 6, ease: 'none',
-        scrollTrigger: { trigger: '.work', start: 'top bottom', end: 'top 35%', scrub: .6 }
+      var workChars = [];
+      if (window.SplitType) {
+        try { new window.SplitType(workTitle, { types: 'chars' }); } catch (e) {}
+        workChars = workTitle.querySelectorAll('.char');
+      }
+      if (workChars.length) {
+        gsap.set(workChars, { opacity: 0 });
+        gsap.to(workChars, {
+          opacity: 1,
+          x: 0, y: 0, rotation: 0, scale: 1,
+          duration: 1.05,
+          ease: 'back.out(1.4)',
+          stagger: { each: .04, from: 'random' },
+          scrollTrigger: {
+            trigger: workTitle, start: 'top 92%', once: true,
+            onEnter: function () {
+              gsap.fromTo(workChars,
+                { x: function () { return gsap.utils.random(-300, 300); },
+                  y: function () { return gsap.utils.random(-200, 200); },
+                  rotation: function () { return gsap.utils.random(-50, 50); },
+                  scale: function () { return gsap.utils.random(.3, 1.7); } },
+                { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.05, ease: 'back.out(1.4)', stagger: { each: .04, from: 'random' }, overwrite: 'auto' });
+            }
+          }
+        });
+        /* if the heading is already in view on load, play it at once */
+        if (workTitle.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          gsap.set(workChars, { opacity: 1 });
+          gsap.from(workChars, {
+            x: function () { return gsap.utils.random(-300, 300); },
+            y: function () { return gsap.utils.random(-200, 200); },
+            rotation: function () { return gsap.utils.random(-50, 50); },
+            scale: function () { return gsap.utils.random(.3, 1.7); },
+            opacity: 0, duration: 1.05, ease: 'back.out(1.4)',
+            stagger: { each: .04, from: 'random' }
+          });
+        }
+      }
+      /* a slow drift as the section comes up, so the size keeps moving */
+      gsap.to(workTitle, {
+        xPercent: 4, ease: 'none',
+        scrollTrigger: { trigger: '.work', start: 'top bottom', end: 'top 40%', scrub: .6 }
       });
     }
 
