@@ -3033,3 +3033,6 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .vgrid .widefilm.is-portrait { margin: 0 auto; }
 .vgrid .span2 { grid-column: 1 / -1; }
 @media (max-width: 760px) { .vgrid .span2 { grid-column: auto; } }
+
+/* v126: the AGARLY motion version plays inside its own project */
+.case__film { margin: 0 0 22px; border-radius: 14px; }
