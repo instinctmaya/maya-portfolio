@@ -1587,3 +1587,13 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .label, .hero__kicker, .card__term span, .prlist span, .panel__name, .card__year, .contact__k, .hero__tools, .hero__marquee-track, .nav__links a { font-weight: 700 !important; }
 .card__desc, .card__proof, .section__note, .workgroup__note, .hero__lede, p { color: #2b0f1e !important; }
 .card { background: #fff !important; }
+
+/* her phone screenshot: the character takes its own space, no stray frame, pink asterisks */
+.hero__marquee-track i { font-style: normal; color: var(--pink); font-weight: 700; font-size: 1.1em; }
+@media (max-width: 860px) {
+  .hero__art { display: none; }
+  .hero__maya {
+    position: relative; right: auto; bottom: auto; display: block;
+    margin: 6px auto 2px; height: 168px; width: auto;
+  }
+}
