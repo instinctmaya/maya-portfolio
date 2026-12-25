@@ -13,21 +13,52 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---- 1. scroll reveals ---- */
-  var reveals = document.querySelectorAll('.reveal');
+  /* ---- 1. scroll reveals ----
+     One rule: anything in the viewport is shown. The observer is the fast path,
+     a geometry sweep on scroll and two timers are the guarantee, so no section
+     can ever sit at opacity 0 waiting for an animation that never arrives. */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  function show(el) {
+    el.classList.add('in');
+    el.style.removeProperty('opacity');
+    el.style.removeProperty('transform');
+  }
+  function sweepReveals() {
+    var vh = window.innerHeight || 800;
+    for (var i = 0; i < reveals.length; i++) {
+      var el = reveals[i];
+      if (el.classList.contains('in')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > -40) show(el);
+    }
+  }
+  function revealWatchdog() {
+    var vh = window.innerHeight || 800;
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0 && getComputedStyle(el).opacity === '0') show(el);
+    });
+  }
   if (!('IntersectionObserver' in window) || reduce) {
-    reveals.forEach(function (el) { el.classList.add('in'); });
+    reveals.forEach(show);
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in');
+          show(entry.target);
           io.unobserve(entry.target);
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     reveals.forEach(function (el) { io.observe(el); });
   }
+  window.addEventListener('scroll', sweepReveals, { passive: true });
+  window.addEventListener('resize', sweepReveals);
+  window.addEventListener('load', sweepReveals);
+  setTimeout(sweepReveals, 500);
+  setTimeout(sweepReveals, 1800);
+  setTimeout(revealWatchdog, 3000);
+  setTimeout(revealWatchdog, 7000);
 
   /* ---- 1b. opening: the name arrives, scales and settles ---- */
   /* the opening runs on every load from CSS alone (see style.css); JS only marks it done */
@@ -516,24 +547,11 @@
 
     if (!ST) return;
 
-    /* ---------- 3. sections arrive with weight, images unmask ---------- */
-    var heads = gsap.utils.toArray('.section__title, .work .work__note, .contact__lede');
-    heads.forEach(function (el) {
-      if (el.classList.contains('section__title') && el.closest('.work')) return;
-      gsap.from(el, {
-        y: 54, opacity: 0, skewY: 2.4, duration: 1,
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-      });
-    });
+    /* ---------- 3. content reveals stay with the CSS path ----------
+       They are driven by the viewport sweep above. A scroll library that never
+       fires must not be able to leave a section blank. */
 
-    gsap.utils.toArray('#about .about__grid > *, #experience .xp__card, #contact .contact__row, .footer span').forEach(function (el, i) {
-      gsap.from(el, {
-        y: 46, opacity: 0, duration: .9, delay: (i % 4) * .06,
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true }
-      });
-    });
-
-    /* the work heading: the hero's kinetic letter treatment, on scroll */
+    /* the work heading: the hero's kinetic letter treatment, fired by geometry */
     var workTitle = document.querySelector('.work .section__title');
     if (workTitle) {
       var workChars = [];
@@ -541,39 +559,29 @@
         try { new window.SplitType(workTitle, { types: 'chars' }); } catch (e) {}
         workChars = workTitle.querySelectorAll('.char');
       }
-      if (workChars.length) {
-        gsap.set(workChars, { opacity: 0 });
-        gsap.to(workChars, {
-          opacity: 1,
-          x: 0, y: 0, rotation: 0, scale: 1,
-          duration: 1.05,
-          ease: 'back.out(1.4)',
-          stagger: { each: .04, from: 'random' },
-          scrollTrigger: {
-            trigger: workTitle, start: 'top 92%', once: true,
-            onEnter: function () {
-              gsap.fromTo(workChars,
-                { x: function () { return gsap.utils.random(-300, 300); },
-                  y: function () { return gsap.utils.random(-200, 200); },
-                  rotation: function () { return gsap.utils.random(-50, 50); },
-                  scale: function () { return gsap.utils.random(.3, 1.7); } },
-                { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.05, ease: 'back.out(1.4)', stagger: { each: .04, from: 'random' }, overwrite: 'auto' });
-            }
-          }
-        });
-        /* if the heading is already in view on load, play it at once */
-        if (workTitle.getBoundingClientRect().top < window.innerHeight * 0.92) {
-          gsap.set(workChars, { opacity: 1 });
-          gsap.from(workChars, {
+      var workFired = false;
+      var fireWork = function () {
+        if (workFired) return;
+        workFired = true;
+        if (!workChars.length) return;
+        gsap.fromTo(workChars,
+          { opacity: 0,
             x: function () { return gsap.utils.random(-300, 300); },
             y: function () { return gsap.utils.random(-200, 200); },
             rotation: function () { return gsap.utils.random(-50, 50); },
-            scale: function () { return gsap.utils.random(.3, 1.7); },
-            opacity: 0, duration: 1.05, ease: 'back.out(1.4)',
-            stagger: { each: .04, from: 'random' }
-          });
-        }
-      }
+            scale: function () { return gsap.utils.random(.3, 1.7); } },
+          { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 1.05, ease: 'back.out(1.4)',
+            stagger: { each: .04, from: 'random' }, clearProps: 'transform,opacity' });
+      };
+      var checkWork = function () {
+        var r = workTitle.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (r.top < vh * 0.94 && r.bottom > 0) fireWork();
+      };
+      window.addEventListener('scroll', checkWork, { passive: true });
+      window.addEventListener('resize', checkWork);
+      setTimeout(checkWork, 400);
+      setTimeout(checkWork, 2000);
       /* a slow drift as the section comes up, so the size keeps moving */
       gsap.to(workTitle, {
         xPercent: 4, ease: 'none',
