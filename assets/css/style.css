@@ -740,3 +740,34 @@ html.no-motion .workgroup__title::after { transform: scaleX(1); }
   .workgroup__title::after, .section__title::after { transition: none; transform: scaleX(1); }
   [data-drift] { transform: none !important; }
 }
+
+
+/* ---- Out of home: the boards, uncropped, captioned ---- */
+.oohgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(242,236,225,.10);
+}
+.ooh { margin: 0; }
+.ooh img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #06060a;
+  filter: saturate(1.04) contrast(1.02);
+}
+.ooh figcaption {
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .04em;
+  color: rgba(242,236,225,.62);
+}
+@media (max-width: 560px) {
+  .oohgrid { grid-template-columns: 1fr; gap: 16px; }
+  .ooh figcaption { font-size: 11.5px; }
+}
