@@ -3190,3 +3190,6 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   }
   .widefilm.is-vertical, .widefilm.is-portrait{ max-width:100% !important; }
 }
+
+/* the chess step's one line of role text */
+.case__lead{ margin:16px 0 0; font-size:15px; line-height:1.65; max-width:70ch; }
