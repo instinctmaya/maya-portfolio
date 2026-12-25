@@ -1057,3 +1057,108 @@ body::before {
   .hero__script { font-size: clamp(2rem, 9vw, 3.6rem); margin-bottom: -.34em; }
   .hero__marquee-track { letter-spacing: .22em; font-size: 10px; }
 }
+
+/* =========================================================
+   DRILL-DOWN — level 1 areas, each opening its own level
+   in place, with a way back at the top of every level.
+   Frames follow the reference: hairline edge, soft corners,
+   nothing boxed in twice.
+   ========================================================= */
+.areas {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+  margin-top: clamp(22px, 3.4vh, 40px);
+  transition: opacity .8s cubic-bezier(.22,.61,.36,1);
+}
+.work.is-open .areas { opacity: .55; }
+.work.is-open .areas:hover, .work.is-open .areas:focus-within { opacity: 1; }
+
+.area {
+  position: relative; text-align: left; cursor: pointer; font: inherit; color: var(--cream);
+  display: grid; gap: 8px; align-content: end;
+  min-height: clamp(148px, 16vw, 214px);
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 22px;
+  border: 1px solid rgba(248,238,242,.14);
+  background:
+    radial-gradient(120% 110% at 0% 0%, rgba(255,45,126,.15), transparent 62%),
+    #120b0e;
+  overflow: hidden;
+  transition: transform .8s cubic-bezier(.22,.61,.36,1), border-color .6s ease, background .7s ease, box-shadow .8s ease;
+  -webkit-appearance: none; appearance: none;
+}
+.area:first-child { grid-column: 1 / -1; min-height: clamp(160px, 15vw, 200px); }
+.area:hover { transform: translateY(-5px); border-color: rgba(255,45,126,.55); box-shadow: 0 22px 60px rgba(0,0,0,.45); }
+.area:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.area.is-active { border-color: var(--pink); background: radial-gradient(120% 110% at 0% 0%, rgba(255,45,126,.30), transparent 64%), #170d11; }
+.area__num { font-size: 10.5px; letter-spacing: .3em; color: var(--pink); }
+.area__name {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.6rem); line-height: .95; letter-spacing: -.02em;
+}
+.area__parts { font-size: 11px; letter-spacing: .17em; text-transform: uppercase; color: rgba(248,238,242,.55); }
+.area__go { position: absolute; right: clamp(18px, 2.4vw, 28px); top: clamp(16px, 2.2vw, 26px); font-size: 17px; color: var(--pink); transition: transform .6s cubic-bezier(.22,.61,.36,1); }
+.area:hover .area__go { transform: translate(4px, -4px); }
+
+.panel { display: none; }
+.panel.is-open { display: block; animation: panelIn .8s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes panelIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: none; } }
+
+.panel__bar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: clamp(24px, 3.4vh, 40px) 0 6px; padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,45,126,.28);
+}
+.panel__back {
+  cursor: pointer; font: inherit; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--cream); background: transparent; border: 1px solid rgba(248,238,242,.24);
+  border-radius: 999px; padding: 10px 18px;
+  transition: border-color .45s ease, background .45s ease, transform .6s cubic-bezier(.22,.61,.36,1);
+}
+.panel__back:hover { border-color: var(--pink); background: rgba(255,45,126,.14); transform: translateX(-3px); }
+.panel__name { margin: 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--pink); }
+.panel .workgroup:first-of-type { margin-top: clamp(24px, 3vh, 34px); }
+
+/* PR Community list */
+.prlist { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid rgba(248,238,242,.12); }
+.prlist li {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline;
+  padding: 18px 0; border-bottom: 1px solid rgba(248,238,242,.12);
+}
+.prlist b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.1rem, 1.5vw, 1.45rem); color: var(--cream); }
+.prlist span { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(248,238,242,.55); }
+.inlink { color: var(--pink); text-decoration: none; border-bottom: 1px solid rgba(255,45,126,.5); padding-bottom: 1px; }
+
+/* the frame treatment: one hairline, soft corners, nothing doubled up */
+.cert a { display: block; border-radius: 14px; border: 1px solid rgba(248,238,242,.12); overflow: hidden; background: #0e080a; }
+.cert img { border-radius: 13px; }
+.card__media, .liveimg, .widefilm, .film, .ooh__box, .strip img, .kit__item { border-radius: 14px; }
+
+/* softer arrivals, the way the reference eases everything */
+.reveal { transition: opacity 1.05s cubic-bezier(.22,.61,.36,1), transform 1.15s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0s); }
+.card { transition: border-color .6s ease, transform .8s cubic-bezier(.22,.61,.36,1); }
+
+@media (max-width: 760px) {
+  .areas { grid-template-columns: 1fr; }
+  .area:first-child { grid-column: auto; }
+  .area { min-height: 132px; }
+  .area__name { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+  .panel__bar { gap: 10px; }
+}
+
+/* the tool line reads on one line on a wide screen */
+@media (min-width: 1000px) { .hero__tools { max-width: none; } }
+
+/* the level-1 cards carry their number as a watermark, so the frame is not empty */
+.area__num {
+  position: absolute; left: clamp(16px, 2.2vw, 26px); top: clamp(8px, 1.2vw, 16px);
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(2.1rem, 3.4vw, 3.4rem); line-height: 1; letter-spacing: -.02em;
+  color: rgba(255,45,126,.22);
+  transition: color .7s ease;
+}
+.area:hover .area__num, .area.is-active .area__num { color: rgba(255,45,126,.45); }
+.area { padding-top: clamp(64px, 7vw, 96px); }
+
+/* a single wide card in a two-column grid takes the row, instead of leaving a hole */
+#ooh .grid > .card:first-child { grid-column: 1 / -1; }
