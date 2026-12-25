@@ -275,4 +275,46 @@
     if (v.readyState >= 1) mark();
     v.addEventListener('loadedmetadata', mark);
   });
+
+  /* ---- 16. stepped flow: one section at a time, advanced with Next ---- */
+  (function () {
+    var work = document.getElementById('work');
+    if (!work) return;
+    var steps = Array.prototype.slice.call(work.querySelectorAll('.workgroup, .certs-sec'));
+    if (steps.length < 2) return;
+    var bar = document.getElementById('workflow');
+    var count = document.getElementById('wfCount');
+    var next = bar && bar.querySelector('[data-step-next]');
+    var prev = bar && bar.querySelector('[data-step-prev]');
+    var i = 0;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function show(n, scroll) {
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      steps.forEach(function (el, k) {
+        var on = k === i;
+        el.classList.toggle('step-off', !on);
+        el.classList.toggle('step-in', on);
+        if (on) { el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); }
+      });
+      if (count) count.textContent = pad(i + 1) + ' / ' + pad(steps.length);
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === steps.length - 1;
+      if (bar) bar.hidden = false;
+      try { history.replaceState(null, '', '#step-' + (i + 1)); } catch (e) {}
+      if (scroll !== false) {
+        var top = work.getBoundingClientRect().top + window.pageYOffset - 88;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }
+    if (next) next.addEventListener('click', function () { show(i + 1); });
+    if (prev) prev.addEventListener('click', function () { show(i - 1); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    });
+    show(0, false);
+    var m = (location.hash || '').match(/^#step-(\d+)$/);
+    if (m) show(parseInt(m[1], 10) - 1, false);
+  })();
 })();
