@@ -1934,3 +1934,17 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   .hero__maya .pose { height: 172px; }
   .hero__title { margin-bottom: 0; }
 }
+/* real app icons for the editing tools (CapCut, VN, Google Flow) */
+.skill__img {
+  width: clamp(30px, 2.7vw, 42px);
+  height: clamp(30px, 2.7vw, 42px);
+  display: block;
+  border-radius: 7px;
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgba(43,15,30,.14);
+  transition: transform .5s cubic-bezier(.22,.61,.36,1);
+}
+.skill:hover .skill__img, .skill:active .skill__img { transform: rotate(-10deg) scale(1.16); }
+/* nine tiles: three tidy rows at every width */
+.skills__grid { max-width: 820px; }
+@media (max-width: 900px) { .skills__grid { max-width: none; } }
