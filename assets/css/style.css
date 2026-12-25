@@ -1597,3 +1597,49 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
     margin: 6px auto 2px; height: 168px; width: auto;
   }
 }
+
+/* =========================================================
+   SKILLS GRID, PORTRAIT SCALE, AND A LANDING SHE CAN SEE
+   ========================================================= */
+.skills { margin-top: clamp(34px, 5vh, 60px); }
+.skills__grid {
+  list-style: none; margin: 16px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px);
+}
+.skill {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: clamp(10px, 1.2vw, 16px) 6px;
+  background: #fff; border: 2px solid var(--pink); border-radius: 16px;
+  color: var(--pink); text-align: center;
+  transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease;
+}
+.skill:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(226,38,126,.18); }
+.skill svg { width: clamp(24px, 2.2vw, 34px); height: auto; display: block; }
+.skill span { font-size: 10.5px; letter-spacing: .06em; color: #2b0f1e; font-weight: 700; line-height: 1.2; }
+@media (max-width: 900px) { .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .skills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* the portrait reads as a portrait on a phone, never full-bleed */
+@media (max-width: 860px) {
+  .about__portrait { max-width: 220px; margin: 6px auto 0; }
+  .about__portrait img { max-height: 300px; width: auto; max-width: 100%; margin: 0 auto; }
+}
+
+/* the landing motion, unmistakable on a phone too */
+@keyframes wordGrow {
+  0%   { opacity: 0; transform: translateY(96%) scale(.68); }
+  55%  { opacity: 1; }
+  78%  { transform: translateY(0) scale(1.045); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero__big { animation: wordGrow 1.5s cubic-bezier(.16,.84,.24,1) .12s both; }
+@keyframes bandIn { 0% { opacity: 0; transform: translateY(46px); } 100% { opacity: 1; transform: none; } }
+.hero__marquee { animation: bandIn 1s cubic-bezier(.22,.61,.36,1) .95s both; }
+@keyframes mayaArrive { 0% { opacity: 0; transform: translateY(34px) scale(.82) rotate(-6deg); } 100% { opacity: 1; transform: none; } }
+.hero__maya { animation: mayaArrive 1s cubic-bezier(.22,.61,.36,1) .6s both, mayaFloat 5.5s ease-in-out 1.7s infinite; }
+@keyframes ledeIn { 0% { opacity: 0; transform: translateY(26px); } 100% { opacity: 1; transform: none; } }
+.hero__lede { animation: ledeIn .9s cubic-bezier(.22,.61,.36,1) 1.15s both; }
+.hero__actions { animation: ledeIn .9s cubic-bezier(.22,.61,.36,1) 1.3s both; }
+.hero__tools { animation: ledeIn .9s cubic-bezier(.22,.61,.36,1) 1.45s both; }
+.hero__kicker { animation: ledeIn .8s cubic-bezier(.22,.61,.36,1) both; }
+.hero__script { animation: scriptIn 1.05s cubic-bezier(.16,.84,.24,1) .75s both; }
