@@ -1912,3 +1912,18 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   filter: blur(3px);
 }
 .hero__maya .pose { filter: drop-shadow(0 26px 34px rgba(150,0,70,.32)); }
+
+/* stripes back on top of the gradient, and no dead half in the hero */
+.hero {
+  min-height: 80svh;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 2px, transparent 2px 88px),
+    radial-gradient(120% 90% at 50% 0%, #ffd0e3 0%, #ffb9d3 38%, #ff9ec6 72%, #ff8bbc 100%) !important;
+}
+.hero::after { opacity: .7; }
+.hero__inner { padding-bottom: clamp(10px, 3vh, 30px); }
+.hero__maya { margin-top: -8px; }
+@media (max-width: 860px) {
+  .hero { min-height: 76svh; padding-bottom: 18px; }
+  .hero__maya .pose { height: 190px; }
+}
