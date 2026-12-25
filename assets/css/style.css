@@ -3012,3 +3012,6 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .xp__sub{ margin: clamp(22px,3vh,34px) 0 12px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #F18AB5 !important; }
 .xp__sub:first-of-type{ margin-top: 6px; }
 .xp + .xp, .xp__grid + .xp__sub{ margin-top: clamp(20px,2.6vh,30px); }
+
+/* ---------- v118: Arabic runs get a font that shapes them and their own bidi isolate ---------- */
+.ar{ font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma, "Segoe UI", Arial, sans-serif; unicode-bidi: isolate; }
