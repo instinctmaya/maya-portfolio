@@ -1238,3 +1238,34 @@ body { letter-spacing: .002em; }
 .areas > .area:nth-child(5) { --d: .24s; }
 
 @media (prefers-reduced-motion: reduce) { .reveal { transform: none; } }
+
+/* =========================================================
+   TITLE ENTRANCE + EVEN ROWS
+   Each section title comes out of the screen toward her and
+   locks in place; the items under it sit in an even row.
+   ========================================================= */
+@keyframes titleOut {
+  0%   { opacity: 0; transform: perspective(1000px) translateZ(-160px) scale(.94); filter: blur(7px); }
+  55%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: perspective(1000px) translateZ(0) scale(1); filter: none; }
+}
+.section.in .section__title,
+.workgroup.in .workgroup__title,
+.panel.is-open .section__title,
+.panel.is-open .workgroup__title {
+  animation: titleOut 1.2s cubic-bezier(.16,.84,.24,1) both;
+  transform-origin: 50% 60%;
+}
+html.no-motion .section__title, html.no-motion .workgroup__title { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .section.in .section__title, .workgroup.in .workgroup__title,
+  .panel.is-open .section__title, .panel.is-open .workgroup__title { animation: none; }
+}
+
+/* even rows, tight gutters, every card the same height in its row */
+.grid { gap: clamp(12px, 1.2vw, 18px); align-items: stretch; }
+.grid > .card { height: 100%; }
+.oohgrid { gap: 12px; align-items: stretch; }
+.ooh { height: 100%; }
+.areas { gap: clamp(10px, 1.2vw, 16px); }
+.card__body { flex: 1 1 auto; }

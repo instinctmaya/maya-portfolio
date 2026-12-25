@@ -236,7 +236,13 @@
 
     document.querySelectorAll('[data-open]').forEach(function (b) {
       b.setAttribute('aria-expanded', 'false');
-      b.addEventListener('click', function () { openPanel(b.dataset.open); });
+      b.addEventListener('click', function () {
+        openPanel(b.dataset.open);
+        if (b.dataset.jump) {
+          var j = document.getElementById(b.dataset.jump);
+          if (j) setTimeout(function () { scrollToEl(j, 96); }, 120);
+        }
+      });
     });
     document.querySelectorAll('[data-back]').forEach(function (b) {
       b.addEventListener('click', function () { closePanels(); });
