@@ -244,7 +244,12 @@
     }, { passive: true });
     (function follow() {
       bx += (tx - bx) * 0.12; by += (ty - by) * 0.12;
-      buddy.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)';
+      var maxX = window.innerWidth - 70;
+      var bar = document.querySelector('.workflow');
+      var maxY = window.innerHeight - (bar && !bar.hidden ? bar.getBoundingClientRect().height + 78 : 90);
+      var cx = Math.max(10, Math.min(bx, maxX));
+      var cy = Math.max(10, Math.min(by, maxY));
+      buddy.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
       requestAnimationFrame(follow);
     })();
     function hop() {
@@ -709,6 +714,8 @@
     /* ---------- 4. each project lands hard, then its content staggers ---------- */
     function playStep(el) {
       if (!el) return;
+      /* load this step's images the moment it is on screen, so no empty frames appear */
+      el.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
       var bits = el.querySelectorAll('.workgroup__title, .case__grid figure, .agarlygrid figure, .ooh, .case__four, .card, .cert, .certs .certgroup__title');
       gsap.fromTo(el, { opacity: 0, y: 70, scale: .975, rotate: .6 },
         { opacity: 1, y: 0, scale: 1, rotate: 0, duration: .75, ease: 'power3.out' });
@@ -719,16 +726,23 @@
       }
       var figs = el.querySelectorAll('.case__grid figure, .agarlygrid figure, .ooh__box');
       if (figs.length) {
+        /* clear any mask left over from a previous step, then reveal cleanly */
+        gsap.set(figs, { clipPath: 'none', clearProps: 'clipPath' });
         gsap.fromTo(figs, { clipPath: 'inset(0 0 100% 0)' }, {
-          clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut', stagger: .05
+          clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.inOut', stagger: .05,
+          clearProps: 'clipPath', overwrite: true,
+          onComplete: function () { gsap.set(figs, { clearProps: 'clipPath' }); }
         });
       }
     }
-    document.addEventListener('stepchange', function (e) { playStep(e.detail && e.detail.el); });
+    document.addEventListener('stepchange', function (e) {
+      playStep(e.detail && e.detail.el);
+      if (window.ScrollTrigger && window.ScrollTrigger.refresh) setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
+    });
     playStep(document.querySelector('.panels .workgroup'));
 
     /* parallax inside the visible project */
-    gsap.utils.toArray('.case__grid img, .agarlygrid img, .ooh__box img').forEach(function (img) {
+    gsap.utils.toArray('.ooh__box img').forEach(function (img) {
       gsap.fromTo(img, { yPercent: -4 }, {
         yPercent: 4, ease: 'none',
         scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: .8 }

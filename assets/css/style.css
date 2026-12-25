@@ -3040,3 +3040,8 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 /* v127: the vertical Egypt Renewed cut plays without cropping its top labels */
 .widefilm.is-vertical { aspect-ratio: 720 / 1198; max-width: 380px; margin-left: auto; margin-right: auto; }
 @media (max-width: 430px) { .widefilm.is-vertical { max-width: 300px; } }
+
+/* v130: the mascot never sits on top of the pagination, and project images stay inside their frame */
+.buddy { z-index: 50; }
+.case__grid figure { overflow: hidden !important; }
+.case__grid figure figcaption { position: static; }
