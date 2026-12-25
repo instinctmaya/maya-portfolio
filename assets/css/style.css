@@ -2982,3 +2982,7 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
     .certs{ gap: 22px; }
   .cert img{ width: 100%; }
 }
+
+/* certificates: one consistent frame per document */
+.cert img{ aspect-ratio: 4 / 3; object-fit: contain; background: #5B0D28; }
+@media (max-width: 620px){ .cert img{ aspect-ratio: 4 / 3; } }
