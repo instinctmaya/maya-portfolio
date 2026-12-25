@@ -3001,3 +3001,9 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 @media (max-width: 900px){
   .workgroup--compact .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* ---------- v116: KAKOMEN responsibilities read as a short list ---------- */
+.xp__card .xp__points{ margin: 10px 0 0; padding-left: 17px; }
+.xp__card .xp__points li{ font-size: 13.5px; line-height: 1.55; margin: 0 0 6px; color: inherit; }
+.xp__card .xp__points li:last-child{ margin-bottom: 0; }
+.xp__card .xp__points li::marker{ color: #F18AB5; }
