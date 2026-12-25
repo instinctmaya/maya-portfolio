@@ -2509,3 +2509,8 @@ a,.live-link{color:#773E43 !important;}
 }
 /* v78b: clear air between "PR &" and the word */
 .hero__line .hero__script{margin:0 .30em 0 0 !important;}
+/* v78c: real air between "PR &" and the word on phones */
+@media (max-width: 860px){
+  .hero__line .hero__big{font-size:15.2vw !important;}
+  .hero__line .hero__script{font-size:clamp(18px,5vw,30px) !important;margin:0 .55em 0 0 !important;}
+}
