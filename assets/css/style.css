@@ -1162,3 +1162,79 @@ body::before {
 
 /* a single wide card in a two-column grid takes the row, instead of leaving a hole */
 #ooh .grid > .card:first-child { grid-column: 1 / -1; }
+
+/* =========================================================
+   REFERENCE PASS — her fonts, her frames, her pinks.
+   Body copy: Quicksand, the rounded sans from the reference.
+   Every video and image tile sits in a thick pink frame on a
+   tinted surface, and items rise into their row as you scroll.
+   ========================================================= */
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../fonts/quicksand.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --body: 'Quicksand', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Quicksand', 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --pink: #ff2d7e;
+  --pink-deep: #d81b6a;
+}
+body { letter-spacing: .002em; }
+.hero__kicker, .label, .panel__name, .area__parts, .card__term span, .prlist span { letter-spacing: .2em; }
+.card__title, .workgroup__title, .section__title, .contact__title { letter-spacing: -.01em; }
+
+/* the tinted band each section sits on, over the black room */
+.section { background: linear-gradient(180deg, rgba(255,45,126,.075), rgba(255,45,126,.025) 45%, rgba(255,45,126,0)); border-top: 1px solid rgba(255,45,126,.16); }
+
+/* the card becomes a tinted surface, the media inside it a thick pink frame */
+.card {
+  padding: clamp(10px, 1.05vw, 15px);
+  border-radius: clamp(20px, 1.6vw, 26px);
+  border: 1px solid rgba(255,45,126,.32);
+  background: linear-gradient(180deg, rgba(255,45,126,.15), rgba(255,45,126,.06) 50%, rgba(255,45,126,.10));
+  box-shadow: 0 26px 60px rgba(0,0,0,.45);
+}
+.card:hover { border-color: rgba(255,45,126,.62); box-shadow: 0 30px 74px rgba(255,45,126,.14), 0 30px 70px rgba(0,0,0,.5); }
+.card .card__body { border-top: 0; }
+
+.card .slot,
+.card .widefilm,
+.card .film,
+.card .liveimg,
+.card .strip img,
+.card .kit__item,
+.ooh__box,
+.cert a {
+  border: 3px solid var(--pink);
+  border-radius: 18px;
+  box-shadow: 0 16px 38px rgba(255,45,126,.20);
+  background: #0d0709;
+}
+.card .strip img, .card .kit__item { border-width: 2px; border-radius: 12px; box-shadow: none; }
+.card .strip { background: transparent; gap: 8px; padding: 0 2px 2px; }
+.ooh__box { border-width: 2.5px; }
+.cert a { border-width: 3px; }
+.cert img { border-radius: 15px; }
+
+/* items rise, then settle into their row, one after another */
+.reveal { transform: translateY(44px) scale(.985); }
+.grid > .card:nth-child(1) { --d: 0s; }
+.grid > .card:nth-child(2) { --d: .09s; }
+.grid > .card:nth-child(3) { --d: .18s; }
+.grid > .card:nth-child(4) { --d: .27s; }
+.grid > .card:nth-child(5) { --d: .36s; }
+.grid > .card:nth-child(6) { --d: .45s; }
+.grid > .card:nth-child(7) { --d: .54s; }
+.grid > .card:nth-child(8) { --d: .63s; }
+.grid > .card:nth-child(n+9) { --d: .7s; }
+.oohgrid > .ooh:nth-child(2n) { --d: .1s; }
+.oohgrid > .ooh:nth-child(3n) { --d: .18s; }
+.areas > .area:nth-child(2) { --d: .06s; }
+.areas > .area:nth-child(3) { --d: .12s; }
+.areas > .area:nth-child(4) { --d: .18s; }
+.areas > .area:nth-child(5) { --d: .24s; }
+
+@media (prefers-reduced-motion: reduce) { .reveal { transform: none; } }
