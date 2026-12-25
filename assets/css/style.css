@@ -1643,3 +1643,41 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .hero__tools { animation: ledeIn .9s cubic-bezier(.22,.61,.36,1) 1.45s both; }
 .hero__kicker { animation: ledeIn .8s cubic-bezier(.22,.61,.36,1) both; }
 .hero__script { animation: scriptIn 1.05s cubic-bezier(.16,.84,.24,1) .75s both; }
+
+/* three poses, one character: presenting at rest, waving in the hero and About, pointing at the cursor */
+.hero__maya, .about__portrait { position: relative; }
+.pose-pair { position: relative; display: block; width: 100%; }
+.pose {
+  display: block; height: auto; width: auto; max-width: 100%;
+  animation: poseSwap 2.8s ease-in-out infinite;
+}
+.pose--wave { animation-delay: 1.4s; }
+.pose--present { position: absolute; left: 0; top: 0; }
+.pose-pair .pose { position: absolute; left: 0; top: 0; }
+.pose-pair .pose--present { position: absolute; }
+.pose-pair { padding-bottom: 0; }
+@keyframes poseSwap { 0%, 46% { opacity: 1; } 54%, 96% { opacity: 0; } 100% { opacity: 1; } }
+
+/* hero: two poses stacked, cross-fading */
+.hero__maya { display: grid; }
+.hero__maya .pose { grid-area: 1 / 1; height: clamp(150px, 17vw, 250px); width: auto; }
+.hero__maya .pose--present { position: relative; }
+
+/* About: the pair keeps the taller pose's height so nothing jumps */
+.about__portrait .pose-pair { position: relative; aspect-ratio: 462 / 1050; }
+.about__portrait .pose { position: absolute; left: 50%; top: 0; transform: translateX(-50%); height: 100%; width: auto; max-width: none; }
+
+/* the companion swaps pose */
+.buddy { display: grid; }
+.buddy img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity .25s ease; }
+.buddy .b-point { opacity: 0; }
+.buddy.is-point .b-present { opacity: 0; }
+.buddy.is-point .b-point { opacity: 1; }
+.buddy img { animation: buddyFloat 4.5s ease-in-out infinite; }
+
+@media (max-width: 860px) {
+  .hero__maya { display: grid; position: relative; right: auto; bottom: auto; margin: 6px auto 2px; justify-items: center; }
+  .hero__maya .pose { height: 176px; }
+  .about__portrait { max-width: 200px; margin: 8px auto 0; }
+  .about__portrait .pose-pair { aspect-ratio: 462 / 1050; }
+}
