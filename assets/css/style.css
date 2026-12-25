@@ -3199,6 +3199,9 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .certgroup__grid{ grid-template-columns: 1fr !important; }
 @media (min-width:861px){
   #ai-ads .grid{ grid-template-columns: 1fr !important; }
-  #ai-ads .films{ grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
-  #ai-ads .card--cinema .widefilm{ width:560px !important; max-width:560px !important; margin:0 auto !important; }
+  #ai-ads .films{ grid-template-columns: repeat(3, minmax(0,1fr)) !important; align-items: start; }
+  /* each ad keeps its own shape: no letterbox bars, no crop */
+  #ai-ads .films .film{ aspect-ratio: auto !important; }
+  #ai-ads .films .film video{ width: 100% !important; height: auto !important; }
+  #ai-ads .card--cinema .widefilm{ width:420px !important; max-width:420px !important; aspect-ratio: 9 / 16 !important; margin:0 auto !important; }
 }
