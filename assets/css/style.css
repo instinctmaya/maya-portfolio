@@ -2514,3 +2514,7 @@ a,.live-link{color:#773E43 !important;}
   .hero__line .hero__big{font-size:15.2vw !important;}
   .hero__line .hero__script{font-size:clamp(18px,5vw,30px) !important;margin:0 .55em 0 0 !important;}
 }
+/* v79: captions under case images, and a two-up grid for AGARLY */
+.case__grid figure figcaption{margin:8px 2px 0;font-size:12px;line-height:1.5;letter-spacing:.02em;color:#4A1D28 !important;background:transparent !important;}
+.case__grid--two{grid-template-columns:1fr 1fr;}
+@media (max-width:760px){.case__grid--two{grid-template-columns:1fr;}}
