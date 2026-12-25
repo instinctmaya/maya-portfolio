@@ -2703,3 +2703,20 @@ html.motion .btn,html.motion .nav__cta,html.motion .workflow__btn,html.motion .m
 @media (prefers-reduced-motion: reduce){
   .hero__giant{ display:none !important; }
 }
+
+/* =========================================================
+   v94 — the character drives the slider
+   The point pose is placed so its palm lands on the real
+   Next / Prev button; nothing is drawn on top of the art.
+   ========================================================= */
+.press-figure{
+  position:fixed; left:0; bottom:0; z-index:61; pointer-events:none;
+  width:clamp(250px,60vw,360px); transform-origin:0 0; opacity:0;
+  will-change:transform,opacity; filter:drop-shadow(0 18px 30px rgba(91,13,40,.45));
+}
+.press-figure img{ display:block; width:100%; height:auto; }
+@media (prefers-reduced-motion: reduce){ .press-figure{ display:none !important; } }
+
+/* v94: AGARLY keeps one image, so the grid is a single wide column */
+@media (min-width:820px){.agarlygrid{grid-template-columns:1fr !important;}}
+.agarlygrid figure{max-width:760px;}
