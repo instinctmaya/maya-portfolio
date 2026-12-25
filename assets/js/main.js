@@ -30,12 +30,8 @@
   }
 
   /* ---- 1b. opening: the name arrives, scales and settles ---- */
-  if (!reduce && !isStatic) {
-    root.classList.add('intro');
-    var lines = document.querySelectorAll('.hero__title .line');
-    lines.forEach(function (el) { el.classList.add('in'); });
-    window.setTimeout(function () { root.classList.remove('intro'); }, 2200);
-  }
+  /* the opening runs on every load from CSS alone (see style.css); JS only marks it done */
+  document.querySelectorAll('.hero__title .line').forEach(function (el) { el.classList.add('in'); });
 
   /* ---- 1c. each section draws its own rule when it arrives ---- */
   var groups = document.querySelectorAll('.workgroup, .section');
