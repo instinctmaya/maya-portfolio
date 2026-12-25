@@ -1433,3 +1433,47 @@ p, li, figcaption, .card__desc, .card__proof, .section__note, .workgroup__note, 
   .section__title, .workgroup__title { font-weight: 700; }
   .card__desc, .card__proof, .section__note, .workgroup__note { font-size: 15px; }
 }
+
+/* =========================================================
+   LEVEL-1 MOTION + IMAGERY
+   Category cards orbit in and lock, each with a real piece
+   of her work as its image; titles replay on every pass.
+   ========================================================= */
+.area { position: relative; }
+.area__img {
+  position: absolute; right: clamp(14px, 1.8vw, 22px); bottom: clamp(14px, 1.8vw, 22px);
+  width: clamp(78px, 10vw, 126px); aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+  border: 3px solid var(--pink); box-shadow: 0 14px 34px rgba(226,38,126,.22); background: #ffeef5;
+}
+.area__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.area__parts { padding-right: clamp(88px, 11vw, 140px); }
+
+.areas .area:nth-child(1) { --ox: -150px; --oy: 110px; --r: -12deg; }
+.areas .area:nth-child(2) { --ox: -60px;  --oy: -130px; --r: 10deg; }
+.areas .area:nth-child(3) { --ox: 60px;   --oy: 130px; --r: -9deg; }
+.areas .area:nth-child(4) { --ox: 140px;  --oy: -110px; --r: 12deg; }
+.areas .area:nth-child(5) { --ox: 190px;  --oy: 100px; --r: -14deg; }
+.areas.is-live .area { animation: certOrbit 1.1s cubic-bezier(.22,.61,.36,1) both; }
+.areas.is-live .area:nth-child(1) { animation-delay: .04s; }
+.areas.is-live .area:nth-child(2) { animation-delay: .13s; }
+.areas.is-live .area:nth-child(3) { animation-delay: .22s; }
+.areas.is-live .area:nth-child(4) { animation-delay: .31s; }
+.areas.is-live .area:nth-child(5) { animation-delay: .40s; }
+
+.section__title.is-live, .workgroup__title.is-live {
+  animation: titleOut 1.15s cubic-bezier(.16,.84,.24,1) both;
+  transform-origin: 50% 60%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .areas.is-live .area { animation: none; }
+  .section__title.is-live, .workgroup__title.is-live { animation: none; }
+}
+@media (max-width: 760px) {
+  .area__img { width: 74px; bottom: 12px; right: 12px; }
+  .area__parts { padding-right: 92px; }
+  .areas .area:nth-child(1) { --ox: -60px; --oy: 70px; }
+  .areas .area:nth-child(2) { --ox: 55px; --oy: -70px; }
+  .areas .area:nth-child(3) { --ox: -50px; --oy: 70px; }
+  .areas .area:nth-child(4) { --ox: 60px; --oy: -60px; }
+  .areas .area:nth-child(5) { --ox: -55px; --oy: 60px; }
+}

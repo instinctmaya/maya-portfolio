@@ -280,4 +280,16 @@
     window.addEventListener('hashchange', route);
   }
 
+
+  /* ---- 11. motion replays every time a block comes back into view ---- */
+  if ('IntersectionObserver' in window && !reduce && !isStatic) {
+    var replay = document.querySelectorAll('#areas, .section__title, .workgroup__title, .certs');
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('is-live');
+        else e.target.classList.remove('is-live');
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    replay.forEach(function (el) { rio.observe(el); });
+  }
 })();
