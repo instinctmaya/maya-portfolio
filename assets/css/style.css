@@ -3036,3 +3036,7 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 
 /* v126: the AGARLY motion version plays inside its own project */
 .case__film { margin: 0 0 22px; border-radius: 14px; }
+
+/* v127: the vertical Egypt Renewed cut plays without cropping its top labels */
+.widefilm.is-vertical { aspect-ratio: 720 / 1198; max-width: 380px; margin-left: auto; margin-right: auto; }
+@media (max-width: 430px) { .widefilm.is-vertical { max-width: 300px; } }
