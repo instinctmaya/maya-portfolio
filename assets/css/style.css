@@ -3168,3 +3168,12 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   .sheet__gallery{ grid-template-columns:1fr !important; }
 }
 .vgrid .widefilm.is-portrait{ max-width:none !important; }
+
+/* ---- v157: every player runs the full width of its column, vertical cuts included ---- */
+.widefilm, .widefilm.case__film, .card--cinema .widefilm, .card--wide .widefilm{ width:100% !important; max-width:none !important; }
+.widefilm.is-vertical, .widefilm.is-portrait{ max-width:min(100%, 560px) !important; width:100% !important; margin-left:auto !important; margin-right:auto !important; }
+.vgrid{ gap:18px !important; }
+.vgrid .widefilm{ width:100% !important; max-width:none !important; }
+@media (max-width: 760px){
+  .widefilm.is-vertical, .widefilm.is-portrait{ max-width:100% !important; }
+}
