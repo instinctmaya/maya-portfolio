@@ -826,3 +826,40 @@ body::before {
   .ooh__box { aspect-ratio: 3 / 2; }
   .oohwrap { gap: 28px; }
 }
+
+
+/* ============ every project starts on its own line ============ */
+/* a hard boundary above each group, the same distance every time */
+.workgroup {
+  margin-top: clamp(64px, 8vw, 128px);
+  padding-top: clamp(30px, 3.4vw, 56px);
+  border-top: 1px solid rgba(242,236,225,.12);
+}
+.workgroup:first-of-type { margin-top: clamp(30px, 4vw, 56px); }
+
+/* the eyebrow numbers the section, so the title belongs to what follows and not to what came before */
+.workgroup__eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(242,236,225,.42);
+}
+.workgroup__eyebrow span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 26px; padding: 0 7px;
+  border: 1px solid rgba(45,86,255,.55); border-radius: 999px;
+  color: var(--blue); font-size: 10px; letter-spacing: .08em;
+}
+.workgroup__eyebrow::after {
+  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(45,86,255,.35), transparent);
+}
+
+/* cards get their own breathing room and a body that reads as a separate block from its media */
+.grid { gap: clamp(24px, 2.8vw, 40px); }
+.card__body { border-top: 1px solid rgba(242,236,225,.07); padding-top: clamp(20px, 2.4vw, 30px); }
+
+@media (max-width: 620px) {
+  .grid { gap: 30px; }
+  .workgroup { margin-top: 64px; padding-top: 30px; }
+}
