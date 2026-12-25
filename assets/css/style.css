@@ -2525,3 +2525,9 @@ a,.live-link{color:#773E43 !important;}
   line-height:1.5 !important;letter-spacing:.02em !important;color:#4A1D28 !important;opacity:1 !important;
   visibility:visible !important;transform:none !important;text-align:left !important;}
 .case__grid figure figcaption::before,.case__grid figure figcaption::after{content:none !important;}
+/* v81: AGARLY row on its own simple grid so captions sit under their image, never under the next one */
+.agarlygrid{display:grid;gap:18px;margin-top:16px;}
+.agarlygrid figure{margin:0;}
+.agarlygrid img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #D9A8AE;}
+.agarlygrid figcaption{margin:9px 2px 0;font-size:12.5px;line-height:1.5;color:#4A1D28;}
+@media (min-width:820px){.agarlygrid{grid-template-columns:1fr 1fr;}}
