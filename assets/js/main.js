@@ -335,3 +335,36 @@
     if (open) btn.scrollIntoView({ block: 'center' });
   });
 })();
+
+/* ---- v85: certificate lightbox + Download CV buttons ---- */
+(function () {
+  var lb = document.getElementById('lightbox');
+  var img = lb && lb.querySelector('.lb__img');
+  var close = lb && lb.querySelector('.lb__close');
+  function open(src, alt) {
+    if (!lb) return;
+    img.src = src; img.alt = alt || '';
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function shut() {
+    if (!lb) return;
+    lb.hidden = true; img.removeAttribute('src'); document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.cert a') : null;
+    if (a && a.getAttribute('href')) {
+      var i = a.querySelector('img');
+      e.preventDefault(); open(a.getAttribute('href'), i ? i.alt : '');
+      return;
+    }
+    if (lb && !lb.hidden && (e.target === lb || e.target === close)) shut();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+
+  var cvs = document.querySelectorAll('[data-cv]');
+  if (cvs.length) {
+    fetch('assets/maya-mohamed-cv.pdf', { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) cvs.forEach(function (el) { el.hidden = true; });
+    }).catch(function () { cvs.forEach(function (el) { el.hidden = true; }); });
+  }
+})();

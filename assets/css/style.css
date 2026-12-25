@@ -2538,3 +2538,11 @@ a,.live-link{color:#773E43 !important;}
 .about__portrait .pose--point,.pose--point{opacity:1 !important;position:relative !important;transform:none !important;width:100% !important;max-width:340px;margin:0 auto;display:block;}
 /* v84: caption breathing room above the divider */
 .case__grid figcaption{padding-bottom:10px !important;}
+/* v85: certificate lightbox, CV buttons */
+.lb{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(48,39,43,.94);padding:20px;}
+.lb[hidden]{display:none !important;}
+.lb__img{max-width:94vw;max-height:88vh;width:auto;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#FFF9F7;}
+.lb__close{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,249,247,.5);background:transparent;color:#FFF9F7;font-size:26px;line-height:1;cursor:pointer;}
+.lb__close:hover{background:rgba(255,249,247,.14);}
+.cvbtn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;}
+.contact__cv{margin-top:22px;display:flex;justify-content:flex-start;}
