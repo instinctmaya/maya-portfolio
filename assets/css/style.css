@@ -1549,3 +1549,17 @@ body {
 .areas.is-live .area__go { animation-delay: .3s; }
 .card.in .card__index span { animation-delay: .05s; }
 .card__index, .card__year, .chip, .card__term { transform-origin: 0 50%; }
+
+/* About, in the reference's shape: label, short copy, her cartoon on the pink */
+.about__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(24px, 4vw, 60px); align-items: start; }
+.about__portrait { margin: 0; position: relative; }
+.about__portrait img {
+  width: 100%; height: auto; display: block; border-radius: 24px;
+  border: 3px solid var(--pink); background: #fff;
+  box-shadow: 0 24px 60px rgba(226,38,126,.18);
+  animation: mayaFloat 6s ease-in-out infinite;
+}
+@media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__portrait { max-width: 260px; }
+}
