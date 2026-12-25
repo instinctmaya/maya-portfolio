@@ -2041,3 +2041,98 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   .about__portrait img { width: 100%; height: auto; max-height: none; }
 }
 .widefilm.is-portrait, .film.is-portrait { border: 0 !important; }
+/* =========================================================
+   v55 — one heading, one grid, one rhythm
+   ========================================================= */
+:root {
+  --card-gap: clamp(14px, 1.5vw, 20px);
+  --card-radius: 18px;
+  --card-pad: 16px;
+  --sec-gap: clamp(56px, 7vh, 88px);
+  --head-gap: clamp(18px, 2.2vh, 26px);
+}
+.section { padding-top: var(--sec-gap); }
+.section__head { margin: 0 0 var(--head-gap); }
+.section__title { margin: 0; }
+.section__title::after, .workgroup__title::after, .workgroup__title::before,
+.label::after, .label--sm::after, .contact__title::after { display: none !important; content: none !important; }
+.workgroup { margin-top: clamp(38px, 4.6vh, 58px); }
+.workgroup + .workgroup { margin-top: clamp(38px, 4.6vh, 58px); }
+.workgroup__title { margin: 0 0 var(--card-gap); padding: 0; }
+.workgroup__title + .grid { margin-top: 0; }
+
+.grid, .certs, .oohgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap);
+  align-items: stretch;
+}
+.card {
+  display: flex; flex-direction: column;
+  border-radius: var(--card-radius) !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.card__body { padding: var(--card-pad) !important; }
+.card__index { display: none; }
+.card__meta { padding: 0; margin: 8px 0 0; }
+.card .widefilm, .card .film, .card .slot, .card .liveimg,
+.card .kit__item, .card .strip {
+  aspect-ratio: 4 / 5 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: #ffd9ea;
+}
+.card .widefilm .shot, .card .film .shot, .card .slot .shot,
+.card .liveimg img, .card .kit__item img, .card .strip img {
+  width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 !important;
+}
+.card .widefilm__btn, .card .film__btn { width: 54px; height: 54px; font-size: 15px; }
+.widefilm__cap, .film figcaption, .kit__item figcaption, .ooh figcaption {
+  position: static; padding: 8px var(--card-pad) 0; margin: 0;
+  font-size: 10px; letter-spacing: .08em;
+}
+.card .kit, .card .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.card .kit .film, .card .kit .kit__item, .card .strip img { aspect-ratio: 4 / 5 !important; }
+.card--cinema > figure + figure { margin-top: 2px !important; }
+.certs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cert { border-radius: var(--card-radius); overflow: hidden; }
+@media (max-width: 900px) {
+  .grid, .certs, .oohgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .grid, .certs, .oohgrid { grid-template-columns: 1fr; }
+  :root { --card-pad: 14px; }
+}
+/* =========================================================
+   v56 — obvious section boundaries, one rule, one number
+   ========================================================= */
+.panels { counter-reset: sec; }
+.workgroup {
+  counter-increment: sec;
+  margin-top: clamp(46px, 5.6vh, 72px) !important;
+  padding-top: clamp(18px, 2.2vh, 26px);
+  border-top: 2px solid rgba(226, 38, 126, .28);
+}
+.workgroup__title {
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: clamp(19px, 2vw, 26px) !important;
+  letter-spacing: -.01em;
+}
+.workgroup__title::before {
+  content: counter(sec, decimal-leading-zero);
+  font-family: var(--font-body, inherit);
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: #e2267e; opacity: .75;
+  min-width: 20px;
+}
+.certs-sec { border-top: 2px solid rgba(226, 38, 126, .28); margin-top: clamp(46px, 5.6vh, 72px); padding-top: clamp(18px, 2.2vh, 26px); }
+.certs-sec .section__head { margin-bottom: var(--head-gap); }
+/* the two panels that hold the PR and design groups start their own count cleanly */
+#pr .workgroup:first-child, #design-web .workgroup:first-child { border-top: 0; padding-top: 0; }
