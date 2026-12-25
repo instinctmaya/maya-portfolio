@@ -405,7 +405,7 @@
     var open = btn.getAttribute('data-open') === '1';
     extras.forEach(function (el) { el.classList.toggle('is-extra', open); });
     btn.setAttribute('data-open', open ? '0' : '1');
-    btn.textContent = open ? 'View all 10 films' : 'Show fewer';
+    btn.textContent = open ? 'View all the ads' : 'Show fewer';
   });
 })();
 
@@ -863,13 +863,13 @@
 
   var COPY = {
     'beyti-case': {
-      summary: 'A four-week launch for a new energy drink in a category that already has its leader: teaser, reveal, ten AI ad films, out-of-home and an activation programme.',
-      role: 'Concept, campaign direction, the AI films, the campaign site',
+      summary: 'A four-week launch for a new energy drink in a category that already has its leader: teaser, reveal, the AI ads, out-of-home and an activation programme.',
+      role: 'Concept, campaign direction, the AI ads, the campaign site',
       skills: ['Campaign strategy', 'Brand positioning', 'Creative concepts', 'AI video', 'Out-of-home']
     },
     'edita-case': {
       summary: 'The activation half of the Beyti Energy launch: the Edita partnership, campus and supermarket activations, a booth and the highway boards.',
-      role: 'The partnership idea, the activation plan, the boards, the activation film',
+      role: 'The partnership idea, the activation plan, the boards, the activation video',
       skills: ['Brand collaboration', 'BTL activation', 'Sampling stations', 'Youth engagement']
     },
     'renewed-case': {
