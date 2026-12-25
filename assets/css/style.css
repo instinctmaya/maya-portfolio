@@ -2539,6 +2539,11 @@ a,.live-link{color:#F18AB5 !important;}
 /* v83: single-image case grid */
 .case__grid--one{grid-template-columns:1fr !important;}
 .case__grid--one figure{max-width:760px;}
+/* one item on its own line: centred, so the row never reads as a half-empty panel */
+.case__grid--solo{ grid-template-columns:1fr !important; justify-items:center; }
+.case__grid--solo figure{ max-width:600px; width:100%; }
+.case__grid--solo figure figcaption{ text-align:left; }
+@media (max-width:760px){ .case__grid--solo figure{ max-width:100%; } }
 /* v83b: the About portrait uses the pointing pose so the hero illustration is not repeated */
 .about__portrait .pose--point,.pose--point{opacity:1 !important;position:relative !important;transform:none !important;width:100% !important;max-width:340px;margin:0 auto;display:block;}
 /* v84: caption breathing room above the divider */
