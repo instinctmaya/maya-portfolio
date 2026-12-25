@@ -1850,3 +1850,11 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 @media (min-width: 700px) { .skills__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
 .skill { padding: 10px 6px; border-radius: 12px; }
 .skill span { font-size: 9.5px; }
+
+/* the About portrait must have real box, and the travelling figure stays small and out of the way */
+.about__portrait { max-width: 210px; }
+.about__portrait .pose-pair { position: relative; width: 100%; height: 300px; aspect-ratio: auto; }
+.about__portrait .pose { position: absolute; left: 50%; top: 0; transform: translateX(-50%); height: 100%; width: auto; max-width: none; }
+@media (min-width: 861px) { .about__portrait .pose-pair { height: 420px; } }
+.hero__maya.is-travelling { height: clamp(88px, 8vw, 120px); opacity: .8; right: 4px; }
+@media (max-width: 860px) { .hero__maya.is-travelling { height: 74px; bottom: 12px; opacity: .7; } }
