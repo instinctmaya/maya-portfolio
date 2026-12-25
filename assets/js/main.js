@@ -298,8 +298,14 @@
   if (buddy) {
     var bx = window.innerWidth * 0.5, by = window.innerHeight * 0.7, tx = bx, ty = by, first = false;
     window.addEventListener('pointermove', function (e) {
-      tx = e.clientX + 18; ty = e.clientY + 14;
-      if (!first) { first = true; buddy.classList.add('is-on'); bx = tx; by = ty; }
+      tx = e.clientX + 26; ty = e.clientY + 20;
+      var el = e.target.closest ? e.target : null;
+      var overThing = el && el.closest('.area, .card, .cert, a, button, .ooh, .skill, .panel__back');
+      var overText = el && el.closest('p, li, dd, dt, .card__body, .about__copy, .section__head, .hero__bottom, .hero__lede');
+      buddy.classList.toggle('is-point', !!overThing);
+      if (overText) { buddy.classList.remove('is-on'); return; }
+      if (!first) { first = true; bx = tx; by = ty; }
+      buddy.classList.add('is-on');
     }, { passive: true });
     (function follow() {
       bx += (tx - bx) * 0.12; by += (ty - by) * 0.12;
