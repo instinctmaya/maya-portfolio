@@ -292,4 +292,25 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
     replay.forEach(function (el) { rio.observe(el); });
   }
+
+  /* ---- 12. the little companion: follows the pointer, hops on a click ---- */
+  var buddy = document.getElementById('buddy');
+  if (buddy && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var bx = window.innerWidth * 0.5, by = window.innerHeight * 0.7, tx = bx, ty = by, first = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX + 18; ty = e.clientY + 14;
+      if (!first) { first = true; buddy.classList.add('is-on'); bx = tx; by = ty; }
+    }, { passive: true });
+    (function follow() {
+      bx += (tx - bx) * 0.12; by += (ty - by) * 0.12;
+      buddy.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)';
+      requestAnimationFrame(follow);
+    })();
+    document.addEventListener('pointerdown', function () {
+      buddy.classList.remove('is-click');
+      void buddy.offsetWidth;
+      buddy.classList.add('is-click');
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { buddy.classList.remove('is-on'); });
+  }
 })();
