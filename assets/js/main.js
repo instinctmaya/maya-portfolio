@@ -283,7 +283,7 @@
 
   /* ---- 11. motion replays every time a block comes back into view ---- */
   if ('IntersectionObserver' in window && !reduce && !isStatic) {
-    var replay = document.querySelectorAll('#areas, .section__title, .workgroup__title, .certs');
+    var replay = document.querySelectorAll('#areas, .section__title, .workgroup__title, .certs, .skills__grid');
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) e.target.classList.add('is-live');
