@@ -886,7 +886,7 @@
       skills: ['Media relations', 'Sponsor & partner outreach', 'Event coordination', 'Delegation logistics']
     },
     'agarly-case': {
-      summary: 'Coursework: an identity built from nothing: one shield that has to hold clothes, cars, homes, groceries and rides, and still read as a logo.',
+      summary: 'An academic internship project focused on PR, marketing, and campaign development, providing hands-on experience in applying professional communication and marketing concepts.',
       role: 'The idea, the identity, the icons, the applications, the deck, the motion',
       skills: ['Branding', 'Visual identity', 'Creative direction', 'Motion']
     }
