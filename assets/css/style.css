@@ -953,7 +953,7 @@ body {
 .hero__title { position: relative; display: block; margin: 0; }
 .hero__script {
   display: block; position: relative; z-index: 2;
-  margin: 0 0 -.40em .05em;
+  margin: 0 0 -.24em .05em;
   font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(2.4rem, 7.6vw, 6.6rem);
   line-height: .92; letter-spacing: -.02em;
@@ -1038,7 +1038,7 @@ body::before {
 @media (max-width: 860px) {
   .hero__title .line { font-size: inherit; }
   .hero__big { font-size: clamp(4.2rem, 21vw, 8rem); }
-  .hero__script { font-size: clamp(2rem, 9vw, 3.6rem); margin-bottom: -.34em; }
+  .hero__script { font-size: clamp(2rem, 9vw, 3.6rem); margin-bottom: -.18em; }
   .hero__marquee-track { letter-spacing: .22em; font-size: 10px; }
 }
 
