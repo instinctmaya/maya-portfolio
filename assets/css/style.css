@@ -863,3 +863,43 @@ body::before {
   .grid { gap: 30px; }
   .workgroup { margin-top: 64px; padding-top: 30px; }
 }
+
+
+/* ============ one highlight per section, the same shape everywhere ============ */
+/* the section's own line, carrying the lime bar the cards use */
+.workgroup__note {
+  position: relative;
+  margin: 10px 0 0;
+  padding: 2px 0 2px 16px;
+  max-width: 62ch;
+  font-size: clamp(13px, 1.15vw, 15px);
+  line-height: 1.6;
+  color: rgba(242,236,225,.78);
+}
+.workgroup__note::before {
+  content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px;
+  background: linear-gradient(180deg, var(--lime), rgba(45,86,255,.85));
+  border-radius: 2px;
+}
+
+/* the card highlight uses the same bar, same weight, so the page reads as one system */
+.card__proof {
+  position: relative;
+  padding-left: 16px;
+  font-size: clamp(13px, 1.1vw, 14.5px);
+  line-height: 1.6;
+}
+.card__proof::before {
+  content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px;
+  background: linear-gradient(180deg, var(--lime), rgba(45,86,255,.85));
+  border-radius: 2px;
+}
+.card__proof b { color: var(--cream); }
+
+/* sections that are not workgroups get the same rhythm */
+.section__head { margin-bottom: clamp(18px, 2vw, 26px); }
+.section__title { margin: 0; }
+
+/* one type and spacing rhythm from top to bottom */
+.card__desc { color: rgba(242,236,225,.72); line-height: 1.65; }
+.card__body { gap: 12px; }
