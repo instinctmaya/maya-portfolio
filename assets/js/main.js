@@ -711,64 +711,25 @@
       }
     }
 
-    /* ---------- 4. each project lands hard, then its content staggers ---------- */
+    /* ---------- 4. project media renders plainly ----------
+       No clip-path, no mask, no diagonal reveal, no parallax, no opacity tween on
+       artwork. A tween that got interrupted used to leave a magenta wedge over the
+       images on Safari; the images now paint at full size from the first frame. */
     function playStep(el) {
       if (!el) return;
-      /* load this step's images the moment it is on screen, so no empty frames appear */
       el.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
-      /* text blocks and figures are animated by separate tweens, and a figure is never
-         in both sets: two tweens touching one node with overwrite made figures stick at
-         opacity 0, which is what left whole blocks blank */
-      var bits = el.querySelectorAll('.workgroup__title, .ooh, .case__four, .card, .cert, .certs .certgroup__title');
-      var figs = el.querySelectorAll('.case__grid figure, .agarlygrid figure, .ooh__box');
-      gsap.fromTo(el, { opacity: 0, y: 70, scale: .975, rotate: .6 },
-        { opacity: 1, y: 0, scale: 1, rotate: 0, duration: .75, ease: 'power3.out', overwrite: 'auto',
-          onComplete: function () { gsap.set(el, { clearProps: 'opacity,transform' }); } });
-      if (bits.length) {
-        gsap.fromTo(bits, { opacity: 0, y: 44 }, {
-          opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: { each: .045, from: 'start' },
-          overwrite: 'auto',
-          onComplete: function () { gsap.set(bits, { clearProps: 'opacity,transform' }); }
-        });
-      }
-      if (figs.length) {
-        /* clear any mask left over from a previous step, then reveal mask and fade in one tween */
-        gsap.set(figs, { clearProps: 'clipPath' });
-        gsap.fromTo(figs, { clipPath: 'inset(0 0 100% 0)', opacity: 0, y: 18 }, {
-          clipPath: 'inset(0 0 0% 0)', opacity: 1, y: 0, duration: .9, ease: 'power3.inOut', stagger: .05,
-          overwrite: 'auto',
-          onComplete: function () { gsap.set(figs, { clearProps: 'clipPath,opacity,transform' }); }
-        });
-      }
-      /* safety net: whatever interrupts an animation, no block in the open step stays
-         invisible, masked or pushed down a second later */
-      clearTimeout(playStep._t);
-      playStep._t = setTimeout(function () {
-        var guard = [el].concat([].slice.call(el.querySelectorAll('.workgroup__title, .case__grid figure, .agarlygrid figure, .ooh__box, .ooh, .case__four, .card, .cert')));
-        guard.forEach(function (n) {
-          var cs = getComputedStyle(n);
-          if (parseFloat(cs.opacity) < 0.99) gsap.set(n, { opacity: 1, clearProps: 'opacity,transform' });
-          if (cs.clipPath && cs.clipPath !== 'none') gsap.set(n, { clearProps: 'clipPath' });
-        });
-      }, 1400);
+      var media = el.querySelectorAll('.case__grid figure, .case__grid img, .agarlygrid figure, .agarlygrid img, .ooh__box, .ooh__box img, .case__hero, .widefilm, .film');
+      if (media.length) gsap.set(media, { clearProps: 'clipPath,opacity,transform,visibility' });
+      if (window.ScrollTrigger && window.ScrollTrigger.refresh) setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
     }
     document.addEventListener('stepchange', function (e) {
       playStep(e.detail && e.detail.el);
-      if (window.ScrollTrigger && window.ScrollTrigger.refresh) setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
     });
     playStep(document.querySelector('.panels .workgroup'));
 
-    /* parallax inside the visible project */
-    gsap.utils.toArray('.ooh__box img').forEach(function (img) {
-      gsap.fromTo(img, { yPercent: -4 }, {
-        yPercent: 4, ease: 'none',
-        scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: .8 }
-      });
-    });
-
     /* ---------- 5. cards tilt, buttons pull toward the cursor ---------- */
     if (fine) {
-      document.querySelectorAll('.card, .case__grid figure, .agarlygrid figure').forEach(function (el) {
+      document.querySelectorAll('.card').forEach(function (el) {
         el.addEventListener('pointermove', function (e) {
           var r = el.getBoundingClientRect();
           var px = (e.clientX - r.left) / r.width - .5;

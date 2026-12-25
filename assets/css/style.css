@@ -2777,7 +2777,7 @@ html.motion .btn,html.motion .nav__cta,html.motion .workflow__btn,html.motion .m
 .agarlygrid figure{ max-width: none; }
 figure.is-gallery{ cursor: zoom-in; position: relative; }
 figure.is-gallery img{ transition: transform .7s cubic-bezier(.16,.84,.24,1), filter .5s ease; }
-figure.is-gallery:hover img{ transform: scale(1.035); filter: saturate(1.06) brightness(1.03); }
+figure.is-gallery:hover img{ filter: saturate(1.08) brightness(1.05); }
 figure.is-gallery:focus-visible{ outline: 2px solid #F18AB5; outline-offset: 3px; }
 .cover__cue{
   position: absolute; right: 14px; bottom: 14px; z-index: 2;
@@ -3050,3 +3050,18 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .buddy { z-index: 50; }
 .case__grid figure { overflow: hidden !important; }
 .case__grid figure figcaption { position: static; }
+
+
+/* ---------- hard guard: project media always paints plainly ---------- */
+.case__grid figure, .case__grid img, .agarlygrid figure, .agarlygrid img,
+.ooh__box, .ooh__box img, .case__hero, .widefilm, .film, .widefilm video, .film video {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+}
+.buddy, #buddy { display: none !important; }
