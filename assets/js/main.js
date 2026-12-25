@@ -264,4 +264,15 @@
     }, { passive: true });
     heroRide();
   }
+
+  /* ---- 15. vertical films get a device frame so they read as phone video, not cropped web video ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.widefilm video, .film video'), function (v) {
+    function mark() {
+      var fig = v.closest('.widefilm, .film');
+      if (!fig) return;
+      if (v.videoWidth && v.videoHeight && v.videoHeight > v.videoWidth * 1.15) fig.classList.add('is-portrait');
+    }
+    if (v.readyState >= 1) mark();
+    v.addEventListener('loadedmetadata', mark);
+  });
 })();

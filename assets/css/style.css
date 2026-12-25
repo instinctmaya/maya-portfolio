@@ -1980,3 +1980,64 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
   background: linear-gradient(150deg, #ffe3f0 0%, #ffd0e6 55%, #ffc0dd 100%);
 }
 .card--links .card__title { font-size: clamp(24px, 2.6vw, 34px); }
+/* ---- vertical films in a device frame ---- */
+.widefilm.is-portrait, .film.is-portrait {
+  padding: 9px;
+  border-radius: 30px;
+  background: linear-gradient(165deg, #35121f 0%, #5a1b34 48%, #2b0f1e 100%);
+  box-shadow: 0 24px 54px rgba(43, 15, 30, .28), inset 0 0 0 1px rgba(255, 255, 255, .12);
+  max-width: 322px;
+  margin: 0 auto 10px;
+  overflow: visible;
+  aspect-ratio: auto !important;
+}
+.widefilm.is-portrait .shot, .film.is-portrait .shot,
+.widefilm.is-portrait video, .film.is-portrait video {
+  border-radius: 23px;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #1c0a14;
+}
+.widefilm.is-portrait::before, .film.is-portrait::before {
+  content: "";
+  position: absolute; top: 17px; left: 50%; transform: translateX(-50%);
+  width: 62px; height: 7px; border-radius: 99px;
+  background: rgba(255, 255, 255, .26);
+  z-index: 4;
+  pointer-events: none;
+}
+@media (max-width: 430px) {
+  .widefilm.is-portrait, .film.is-portrait { max-width: 268px; padding: 7px; border-radius: 26px; }
+  .widefilm.is-portrait .shot, .film.is-portrait .shot { border-radius: 20px; }
+}
+/* ---- About portrait: plain pink behind her, media props drawn in the page's own line style ---- */
+.about__portrait img {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.about__portrait { overflow: visible; }
+.portrait-props {
+  position: absolute;
+  inset: -6% -14%;
+  width: 128%;
+  height: 112%;
+  color: #e2267e;
+  opacity: .42;
+  z-index: 0;
+  pointer-events: none;
+}
+.about__portrait .pose-pair { position: relative; z-index: 1; }
+@media (max-width: 860px) {
+  .portrait-props { inset: -4% -14%; width: 128%; height: 108%; opacity: .40; }
+}
+@media (max-width: 860px) {
+  .about__portrait { width: 208px; max-width: 208px; margin: 8px auto 0; display: block; justify-self: center; }
+  .about__portrait img { width: 100%; height: auto; max-height: none; }
+}
+.widefilm.is-portrait, .film.is-portrait { border: 0 !important; }
