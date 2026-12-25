@@ -1836,3 +1836,17 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .intro .hero__bottom { max-width: var(--maxw); margin: clamp(22px, 4vh, 44px) auto 0; }
 .intro .hero__marquee { animation: none; }
 .intro .hero__lede, .intro .hero__actions, .intro .hero__tools { animation: none; }
+
+/* the reference's order, at phone width: word, about me, skills, then the work */
+.about { padding-top: clamp(22px, 4vh, 40px); }
+.about .section__head { margin-bottom: 10px; }
+.about__grid { grid-template-columns: 1fr; }
+.about__portrait { order: -1; max-width: 210px; margin: 0 auto 18px; }
+@media (min-width: 861px) {
+  .about__grid { grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); align-items: center; }
+  .about__portrait { order: 0; max-width: 300px; margin: 0; }
+}
+.skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .skills__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+.skill { padding: 10px 6px; border-radius: 12px; }
+.skill span { font-size: 9.5px; }
