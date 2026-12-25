@@ -3072,3 +3072,11 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
   bottom: auto !important; transform: none !important; z-index: 4 !important;
   height: clamp(150px, 17vw, 250px) !important; opacity: 1 !important;
 }
+
+/* project hero media sits inside the step with room around it, clear of the pagination */
+.agarlygrid figure { max-width: 760px !important; margin-left: auto; margin-right: auto; }
+.widefilm.case__film { max-width: 1000px; margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) {
+  .agarlygrid figure { max-width: 100% !important; }
+  .widefilm.case__film { max-width: 100%; }
+}
