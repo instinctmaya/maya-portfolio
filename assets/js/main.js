@@ -336,6 +336,38 @@
   });
 })();
 
+/* ---- v89: posters load only when their film is actually near the screen ---- */
+(function () {
+  var vids = document.querySelectorAll('video[data-poster]');
+  if (!vids.length) return;
+  if (!('IntersectionObserver' in window)) {
+    vids.forEach(function (v) { v.setAttribute('poster', v.getAttribute('data-poster')); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var v = e.target;
+      if (!v.getAttribute('poster')) v.setAttribute('poster', v.getAttribute('data-poster'));
+      io.unobserve(v);
+    });
+  }, { rootMargin: '250px 0px' });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+
+/* ---- v89: AI ad films, five up front, the rest behind View all ---- */
+(function () {
+  var btn = document.querySelector('[data-more-films]');
+  if (!btn) return;
+  var extras = document.querySelectorAll('.films .film.is-extra');
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('data-open') === '1';
+    extras.forEach(function (el) { el.classList.toggle('is-extra', open); });
+    btn.setAttribute('data-open', open ? '0' : '1');
+    btn.textContent = open ? 'View all 10 films' : 'Show fewer';
+  });
+})();
+
 /* ---- v85: certificate lightbox + Download CV buttons ---- */
 (function () {
   var lb = document.getElementById('lightbox');
