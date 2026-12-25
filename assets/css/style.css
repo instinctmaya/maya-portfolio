@@ -3015,3 +3015,11 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 
 /* ---------- v118: Arabic runs get a font that shapes them and their own bidi isolate ---------- */
 .ar{ font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma, "Segoe UI", Arial, sans-serif; unicode-bidi: isolate; }
+
+/* ---------- v119: the status pill keeps the full phrase where it fits ---------- */
+.nav__cta .cta-short{ display: none; }
+@media (max-width: 520px){
+  .nav__cta .cta-full{ display: none; }
+  .nav__cta .cta-short{ display: inline; }
+  .nav__cta{ padding: 7px 11px; }
+}
