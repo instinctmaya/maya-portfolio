@@ -1565,3 +1565,25 @@ body {
 }
 .buddy { width: clamp(56px, 5.2vw, 88px); opacity: 0; transition: opacity .35s ease, transform .12s linear; }
 .buddy.is-on { opacity: .95; }
+
+/* =========================================================
+   MORE PINK, HEAVIER TYPE — she reads the page as white and thin
+   ========================================================= */
+html, body {
+  background:
+    radial-gradient(90% 60% at 50% 0%, #ffb3d2, transparent 62%),
+    linear-gradient(180deg, #ffbcd7 0%, #ffc9df 30%, #ffd6e6 62%, #ffc2dc 100%) !important;
+  background-attachment: scroll;
+}
+.section { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 60%) !important; }
+.hero { background:
+    radial-gradient(110% 80% at 14% -12%, rgba(226,38,126,.34), transparent 62%),
+    linear-gradient(180deg, #ffb9d5, #ffcde1 60%, #ffd9e8) !important; }
+.contact { background: #e2267e !important; }
+body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .workgroup__note, .hero__lede, .card__role, .prlist span {
+  font-weight: 600 !important;
+}
+.card__title, .section__title, .workgroup__title, .contact__title, .area__name { font-weight: 700 !important; }
+.label, .hero__kicker, .card__term span, .prlist span, .panel__name, .card__year, .contact__k, .hero__tools, .hero__marquee-track, .nav__links a { font-weight: 700 !important; }
+.card__desc, .card__proof, .section__note, .workgroup__note, .hero__lede, p { color: #2b0f1e !important; }
+.card { background: #fff !important; }
