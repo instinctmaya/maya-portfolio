@@ -1477,3 +1477,18 @@ p, li, figcaption, .card__desc, .card__proof, .section__note, .workgroup__note, 
   .areas .area:nth-child(4) { --ox: 60px; --oy: -60px; }
   .areas .area:nth-child(5) { --ox: -55px; --oy: 60px; }
 }
+
+/* more pink: the page sits on the pink gradient, white is only for cards and panels */
+html { background: #ffd3e5; }
+body {
+  background:
+    radial-gradient(120% 70% at 50% 0%, #ffc4dd, transparent 60%),
+    linear-gradient(180deg, #ffcfe3 0%, #ffdcea 38%, #ffe6f0 72%, #ffd9e8 100%);
+}
+.section { background: transparent; border-top: 1px solid rgba(226,38,126,.22); }
+.hero { background:
+    radial-gradient(110% 80% at 14% -12%, rgba(226,38,126,.28), transparent 62%),
+    radial-gradient(80% 60% at 96% 4%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(180deg, #ffc9df, #ffdcea 62%, #ffe6f0); }
+.nav { background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.areas { }
