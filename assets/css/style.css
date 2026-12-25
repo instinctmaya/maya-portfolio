@@ -2518,3 +2518,10 @@ a,.live-link{color:#773E43 !important;}
 .case__grid figure figcaption{margin:8px 2px 0;font-size:12px;line-height:1.5;letter-spacing:.02em;color:#4A1D28 !important;background:transparent !important;}
 .case__grid--two{grid-template-columns:1fr 1fr;}
 @media (max-width:760px){.case__grid--two{grid-template-columns:1fr;}}
+/* v80: captions under case images must actually show */
+.case__grid figure{overflow:visible !important;height:auto !important;}
+.case__grid figure figcaption{display:block !important;position:static !important;height:auto !important;
+  min-height:0 !important;margin:8px 2px 0 !important;padding:0 !important;font-size:12px !important;
+  line-height:1.5 !important;letter-spacing:.02em !important;color:#4A1D28 !important;opacity:1 !important;
+  visibility:visible !important;transform:none !important;text-align:left !important;}
+.case__grid figure figcaption::before,.case__grid figure figcaption::after{content:none !important;}
