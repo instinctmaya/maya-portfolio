@@ -295,7 +295,7 @@
         var on = k === i;
         el.classList.toggle('step-off', !on);
         el.classList.toggle('step-in', on);
-        if (on) { el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); }
+        if (on) { el.classList.add('in'); el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); }
       });
       if (count) count.textContent = pad(i + 1) + ' / ' + pad(steps.length);
       if (prev) prev.disabled = i === 0;
