@@ -1858,3 +1858,4 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 @media (min-width: 861px) { .about__portrait .pose-pair { height: 420px; } }
 .hero__maya.is-travelling { height: clamp(88px, 8vw, 120px); opacity: .8; right: 4px; }
 @media (max-width: 860px) { .hero__maya.is-travelling { height: 74px; bottom: 12px; opacity: .7; } }
+@media (max-width: 860px) { .hero__maya.is-travelling { display: none; } }
