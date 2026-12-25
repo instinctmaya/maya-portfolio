@@ -2216,3 +2216,82 @@ body, p, li, figcaption, dd, dt, .card__desc, .card__proof, .section__note, .wor
 .certgroup__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
 @media (max-width: 900px) { .certgroup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .certgroup__grid { grid-template-columns: 1fr; } }
+/* ---- case studies ---- */
+.case { border-top: 0 !important; padding-top: 0; margin-top: 0 !important; }
+.case .workgroup__title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.case .workgroup__title::before { content: none; }
+.case__grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--card-gap); margin: 0 0 20px; }
+.case__grid figure { margin: 0; border-radius: var(--card-radius); overflow: hidden; background: #ffd9ea; }
+.case__grid img { width: 100%; height: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+.case__hero { grid-column: span 2; grid-row: span 1; }
+.case__hero img { aspect-ratio: 16/10; }
+.case__lines { margin: 0; display: grid; gap: 10px; }
+.case__lines > div { display: grid; grid-template-columns: 118px 1fr; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(226,38,126,.18); }
+.case__lines > div:last-child { border-bottom: 0; }
+.case__lines dt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #a51b5c; padding-top: 3px; }
+.case__lines dd { margin: 0; font-size: 14px; line-height: 1.45; color: #2b0f1e; }
+@media (max-width: 620px) {
+  .case__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .case__hero { grid-column: span 2; }
+  .case__lines > div { grid-template-columns: 92px 1fr; gap: 10px; }
+  .case__lines dt { font-size: 9px; }
+  .case__lines dd { font-size: 13px; }
+}
+
+/* ---- v71: "the marketing" as one line, plus an identity line ---- */
+.hero__title { display: block; margin: 0; }
+.hero__line {
+  display: flex; align-items: baseline; flex-wrap: nowrap; gap: .04em;
+  animation: lineTravel 9s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes lineTravel {
+  0%, 100% { transform: translate3d(-2.5%, 0, 0); }
+  50%      { transform: translate3d(2.5%, 0, 0); }
+}
+.hero__line .hero__script {
+  font-size: .28em !important;
+  transform: none !important;
+  animation: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  letter-spacing: -.01em !important;
+  display: inline-block;
+  line-height: 1;
+}
+.hero__line .hero__big {
+  font-size: clamp(3.2rem, 19.5vw, 17rem) !important;
+  animation: none !important;
+  line-height: .84;
+  display: inline-block;
+}
+.hero__id {
+  margin: clamp(14px, 2.2vh, 24px) 0 0;
+  font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #8d1148;
+}
+@media (max-width: 860px) {
+  .hero__line .hero__big { font-size: 20vw !important; }
+  .hero__line .hero__script { font-size: .3em !important; }
+  .hero__id { font-size: 11px; letter-spacing: .13em; }
+}
+
+/* ---- v71b: the phrase sits tight, the character stands under the identity line ---- */
+.hero__line { gap: 0 !important; }
+.hero__line .hero__script { font-size: .46em !important; margin: 0 .06em 0 0 !important; font-style: normal !important; -webkit-text-stroke: .5px currentColor; }
+.hero__inner .hero__maya {
+  position: relative; right: auto; bottom: auto;
+  margin: clamp(6px, 1.6vh, 16px) auto 0;
+  justify-items: center;
+}
+.hero__maya.is-travelling {
+  position: fixed !important; right: clamp(6px, 2vw, 26px) !important;
+  top: 50% !important; bottom: auto !important; margin: 0 !important;
+}
+@media (max-width: 860px) {
+  .hero__inner .hero__maya { margin-top: 4px; }
+  .hero__line .hero__script { font-size: .48em !important; }
+}
