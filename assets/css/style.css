@@ -3199,3 +3199,19 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 .hero__maya .pose { animation: none !important; }
 .hero__maya .pose--present { opacity: 0 !important; }
 .hero__maya .pose--wave { opacity: 1 !important; }
+
+
+/* ---- v167: the hero character comes alive (wave + blinks, baked frames;
+   the bob is CSS so the file stays small). The static pose sits underneath
+   as the poster, the reduced-motion fallback and the broken-image fallback. */
+.hero__maya .pose--anim {
+  animation: heroBob 2.3333s ease-in-out infinite !important;
+  will-change: transform;
+}
+@keyframes heroBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -2.2px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__maya .pose--anim { display: none; }
+}
