@@ -3193,3 +3193,9 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 
 /* the chess step's one line of role text */
 .case__lead{ margin:16px 0 0; font-size:15px; line-height:1.65; max-width:70ch; }
+
+/* ---- v166: the hero character stands still and waves, no drift, no swap ---- */
+.hero__maya { animation: none !important; opacity: 1 !important; transform: none !important; }
+.hero__maya .pose { animation: none !important; }
+.hero__maya .pose--present { opacity: 0 !important; }
+.hero__maya .pose--wave { opacity: 1 !important; }
